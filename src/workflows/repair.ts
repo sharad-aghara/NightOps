@@ -1,45 +1,74 @@
-import { AgentWorkflowRunner } from '@future-agi/omega-core';
-import { AgentWorkflow, AgentWorkflowNode } from '@future-agi/omega-core/workflow';
+import { AgentWorkflowRunner, defineWorkflow, defineTool } from '@future-agi/omega-core';
 import { runTirionTask } from '../adapters/tirion';
 
-const workflow: AgentWorkflow = {
-    id: 'repair-workflow',
-    name: 'Repair Workflow',
-    nodes: [
-        {
-            id: 'start',
-            kind: 'input'
+const tirionTool = defineTool({
+    name: 'runTirionTask',
+    description: 'Executes Tirion task via adapter',
+    inputSchema: {
+        type: 'object',
+        properties: {
+            task: { type: 'string' }
         },
-        {
-            id: 'repair',
-            kind: 'tool',
-            config: {
-                tool: 'runTirionTask',
-                arguments: { task: 'Fix the bug in src/fixtures/defective.js' }
-            }
-        },
-        {
-            id: 'verify',
-            kind: 'tool',
-            config: {
-                tool: 'shell',
-                arguments: { command: 'npm test src/fixtures/defective.test.js' }
-            }
-        }
-    ],
-    edges: [
-        { id: 'e1', source: 'start', target: 'repair' },
-        { id: 'e2', source: 'repair', target: 'verify' }
-    ]
-};
+        required: ['task']
+    },
+    execute: async (input: { task: string }) => {
+        const res = await runTirionTask(input.task);
+        return JSON.parse(JSON.stringify(res));
+    }
+});
 
-async function run() {
-    const runner = new AgentWorkflowRunner({
-        durability: 'sync'
+const verificationTool = defineTool({
+    name: 'runVerification',
+    description: 'Runs test verification',
+    inputSchema: {
+        type: 'object',
+        properties: {
+            command: { type: 'string' }
+        },
+        required: ['command']
+    },
+    execute: async (input: { command: string }) => {
+        const { execSync } = require('child_process');
+        try {
+            const stdout = execSync(input.command, { encoding: 'utf8' });
+            return { success: true, stdout: String(stdout), error: '' };
+        } catch (err: any) {
+            return { success: false, error: String(err.message || err), stdout: String(err.stdout || '') };
+        }
+    }
+});
+
+export async function runRepairWorkflow(taskDescription: string, verifyCommand: string) {
+    const runner = new AgentWorkflowRunner();
+    runner.runtime.tools.register(tirionTool);
+    runner.runtime.tools.register(verificationTool);
+
+    const { workflow } = defineWorkflow({
+        id: 'repair-workflow',
+        name: 'Repair Workflow',
+        steps: [
+            {
+                id: 'repair',
+                kind: 'tool',
+                config: {
+                    tool: 'runTirionTask',
+                    arguments: { task: taskDescription }
+                }
+            },
+            {
+                id: 'verify',
+                kind: 'tool',
+                config: {
+                    tool: 'runVerification',
+                    arguments: { command: verifyCommand }
+                }
+            }
+        ]
     });
-    await runner.run(workflow, {
-        input: {},
-        // Simulating a session id for checkpointing
-        sessionId: 'repair-session-001'
+
+    const result = await runner.run(workflow, {
+        input: { task: taskDescription }
     });
+
+    return result;
 }

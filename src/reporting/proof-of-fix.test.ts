@@ -35,7 +35,6 @@ describe('Proof of Fix Generator Test', () => {
     };
 
     const generator = new ProofOfFixGenerator();
-    generator.reportsOutput = './test-proof';
     generator.generateReports(dummyReport, './');
 
     expect(fs.existsSync('proof-of-fix.json')).toBe(true);
