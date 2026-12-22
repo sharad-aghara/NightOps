@@ -84,12 +84,13 @@ Official-page discovery located these organizer pages:
 - https://www.wemakedevs.org/hackathons/nightshift
 - https://www.wemakedevs.org/hackathons/nightshift/rules
 
-The search returned organizer text describing a public licensed repository built
-with Tirion, Omega agents, a passing unchanged main-branch SonarQube quality gate,
-at least six hours of unattended operation with logs, a real pull-the-plug demo,
-a video of at most three minutes, and a feedback form. **Direct retrieval of the
-rules page is held by mandatory web approval**, so this is search-discovery evidence,
-not completed primary-page verification. Recheck the official rules before submission.
+Direct retrieval of the official rules page succeeded with HTTP 200 after mandatory
+web approval. It confirms a public licensed repository built with Tirion, Omega
+agents, a passing unchanged main-branch SonarQube quality gate, at least six hours
+of unattended operation with logs, a video of at most three minutes showing Tirion,
+running agents and the pull-the-plug test, and a feedback form. Code, agents and the
+SonarQube project must be created during the event (December 17–23, 2026).
+Source: https://www.wemakedevs.org/hackathons/nightshift/rules
 
 The following are not established by this recovery:
 
@@ -102,7 +103,6 @@ The following are not established by this recovery:
    The gate was not changed or weakened.
 4. Remote CI success, repository visibility/event-time eligibility, completed video,
    feedback form and final submission upload. A script or a local test is not proof.
-5. Direct official-page verification while the mandatory web approval is unanswered.
 
 Prometheus improvements, performance regression detection, container replacement,
 advanced Sonar integration, dashboards and architecture refactoring are out of scope.
