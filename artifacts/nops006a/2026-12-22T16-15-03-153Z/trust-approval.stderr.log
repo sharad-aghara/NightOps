@@ -1,0 +1,5 @@
+warning: Shared permission rules in /mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repair-2026-12-22T16-15-03-153Z/tirion-settings.toml ignored · they need your approval · run `tirion` in this folder and use /trust to review it, or set TIRION_TRUST_WORKSPACE_PERMISSIONS=1 in CI
+warning: the workspace's model and provider routes in /mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repair-2026-12-22T16-15-03-153Z/tirion-settings.toml ignored · a checked-in config can't apply until you trust its exact contents · run `tirion` in this folder and use /trust to review it
+warning: provider_profiles.google is defined in user and workspace settings; the workspace definition replaces the complete provider profile only when its route content hash is trusted — otherwise the user definition remains (provider_profiles)
+tirion: session sess_5642f84a9cca5465
+tirion: completed in 0s · no tool calls · session sess_5642f84a9cca5465

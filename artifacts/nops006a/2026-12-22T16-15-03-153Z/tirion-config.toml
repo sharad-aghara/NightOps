@@ -1,0 +1,629 @@
+# effective tirion config
+# sources = ["defaults", "user:/home/sharad_aghara/.tirion/config/user-settings.toml", "shared:/mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repair-2026-12-22T16-15-03-153Z/tirion-settings.toml", "local:/home/sharad_aghara/.tirion/workspaces/nightops-2510bb6bf4a8bdc4aabeb144967c36ce/config/local-settings.toml"]
+
+# provider = openai_codex (resolved; set via [model_profiles.*] + [roles], TIRION_BUILD_PROVIDER_PROFILE, or --build-provider-profile)
+# ignored / clamped workspace authority (provenance)
+#   content_hash_or_strip path=permissions.allow merge=content_hash_or_strip authority=content_hash_trust — workspace value requires an exact content-hash trust pin before it applies
+
+build_base_model_fallback = "gpt-6.1-sol"
+
+[agent]
+look_up_code_first = true
+update_checklist_with_work = true
+question_auto_answer = "disabled"
+keep_working_while_asking = true
+verification_reminder = true
+
+[session]
+mode = "build"
+prevent_idle_sleep = true
+auto_title = true
+prompt_suggestions = false
+suggest_plan = true
+follow_pull_requests = true
+tool_calls_window = false
+retention_days = 30
+max_entry_bytes = 131072
+log_target_bytes = 52428800
+
+[context]
+auto_compact = true
+fallback_window_tokens = 128000
+compaction_recent_items = 10
+compaction_recent_tokens_percent = 5
+compaction_summary_budget_tokens = 3000
+compaction_summary_detail = "standard"
+agents_md_budget_bytes = 32768
+instruction_fallback_filenames = ["CLAUDE.md"]
+attachment_preview_bytes = 2000
+shorten_during_turn = true
+nearly_full_at_percent = 85
+compaction_strategy = "model_assisted"
+compaction_model_max_output_tokens = 1500
+compaction_model_timeout_seconds = 120
+compaction_model_min_reduction_tokens = 4000
+compaction_model_apply = "cold"
+tool_output_trimming_enabled = true
+trim_at_percent = 40
+tool_output_trim_recent_results = 5
+remove_unused_reasoning = true
+send_repeated_results_once = true
+send_repeated_blocks_once = true
+mark_outdated_reads = true
+check_savings_before_shortening = true
+drop_outdated_output = true
+drop_outdated_output_sooner = false
+trim_recoverable_first = true
+cut_outdated_reads_sooner = false
+compact_before_higher_pricing = true
+
+[memory]
+enabled = true
+list_size_bytes = 16384
+archive_after_days = 30
+auto_save = true
+
+[subagents]
+enabled = true
+explore_enabled = true
+max_concurrent = 20
+max_depth = 3
+max_model_requests_per_run = 4294967295
+max_summary_chars = 32000
+help_answer_max_chars = 512000
+help_max_model_requests = 64
+help_max_tool_calls = 128
+help_mode = "model_with_web"
+delegation = "auto"
+write_capable_custom_agents = []
+include_transcript = false
+
+[limits]
+max_parallel_tools = 16
+tool_output_target_bytes = 256000
+cost_warn_percent = 85
+cache_waste_warning = true
+cache_waste_warning_usd = 5.0
+progress_stall = "conservative"
+semantic_recovery_max_attempts = 5
+
+[tool_output]
+preview_over_bytes = 25000
+preview_length_bytes = 2000
+retention_days = 60
+
+[routing]
+enabled = true
+judge_enabled = true
+cheap_failure_escalation_threshold = 3
+escalation_sticky_turns = 3
+media_uses_main = true
+large_attachment_bytes = 4096
+judge_max_chars = 6000
+judge_history_tokens = 1500
+separate_effort = true
+lower_effort_after_checklist = true
+allow_cache_reset = false
+keep_system_tasks_on_main = true
+cheap_prompt_cache_isolation = "auto"
+cheap_subagent_above_tokens = 8000
+
+[decision_model]
+enabled = false
+
+[decision_model.domains]
+
+[decision_model.features]
+
+[permissions]
+access = "manual"
+full_access_available = false
+tries_before_asking = 3
+session_messages = "all"
+allow = ["NetCommand(npx vitest *)", "Net(localhost)", "Bash(tirion providers list *)", "Bash(tirion config show *)", "Bash(tirion config schema *)"]
+deny = ["Bash(*)"]
+
+[permissions.approval_reviewer]
+enabled = false
+approvable_action_types = ["read", "search"]
+max_history_tokens = 4000
+timeout_seconds = 15
+
+[permissions.shell_sandbox]
+mode = "best_effort"
+network_isolation_policy = "deny_by_default"
+audit_log_mode = "all"
+kill_grace_ms = 250
+env_allowlist = ["PATH", "HOME", "USER", "LOGNAME", "SHELL", "TERM", "LANG", "TMPDIR", "TEMP", "TMP", "CARGO_HOME", "RUSTUP_HOME", "RUSTFLAGS", "RUST_BACKTRACE", "SSL_CERT_FILE", "SSL_CERT_DIR", "NIX_SSL_CERT_FILE", "DBUS_SESSION_BUS_ADDRESS", "XDG_RUNTIME_DIR", "HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy", "NO_PROXY", "no_proxy", "LC_*", "*", "USERPROFILE", "SystemRoot", "SystemDrive", "windir", "HOMEDRIVE", "HOMEPATH", "APPDATA", "LOCALAPPDATA", "PROGRAMDATA", "PROGRAMFILES", "ProgramW6432", "PROGRAMFILES(X86)", "COMMONPROGRAMFILES", "PUBLIC", "PATHEXT", "PSModulePath", "ComSpec", "COMPUTERNAME", "USERNAME", "USERDOMAIN", "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE", "PROCESSOR_IDENTIFIER", "OS"]
+load_login_shell_environment = true
+additional_read_roots = []
+additional_write_roots = []
+unsandboxed_commands = []
+protected_metadata_write_names = [".git", ".tirion", ".agents"]
+sensitive_read_path_patterns = [".netrc", "_netrc", ".git-credentials", ".npmrc", ".pypirc", ".gem/credentials", ".cargo/credentials", ".cargo/credentials.toml", ".nuget/credentials", ".aws/**", ".config/gcloud/**", "AppData/Roaming/gcloud/**", ".azure/**", ".terraform.d/credentials.tfrc.json", ".docker/config.json", ".kube/**", "AppData/Roaming/Microsoft/UserSecrets/**", ".microsoft/usersecrets/**", ".gnupg/**", ".ssh/**", ".config/kube/**", "AppData/Roaming/Microsoft/Windows/PowerShell/**", "AppData/Roaming/NuGet/NuGet.Config", ".password-store/**", ".config/sops/**", ".config/1Password/**", ".env*"]
+replace_default_sensitive_read_path_patterns = true
+windows_sandbox_level = "restricted_token"
+macos_allowed_unix_socket_path_prefixes = []
+local_ipc = "open"
+macos_strict_read_roots = false
+egress_proxy = false
+egress_allowed_host_patterns = []
+egress_denied_host_patterns = []
+egress_allow_local_networks = false
+
+[hardening]
+disable_core_dumps = true
+deny_debugger_attach = true
+
+[telemetry]
+enabled = true
+endpoint = "https://events.sonardata.io/asc"
+
+[feedback]
+uploads_enabled = true
+
+[traces]
+uploads_enabled = false
+
+[diagnostics]
+retention_days = 30
+report_uploads_enabled = true
+report_upload_endpoint = "https://ingest.sonarlake.com/tirion/asc/reports"
+
+[redaction]
+enabled = true
+reveal_prompting = "when_needed"
+custom_patterns = []
+mask_own_credentials = true
+
+[web]
+websearch_provider = "exa"
+exa_url = "https://mcp.exa.ai/mcp"
+exa_api_key_env = "EXA_API_KEY"
+parallel_url = "https://search.parallel.ai/mcp"
+parallel_api_key_env = "PARALLEL_API_KEY"
+
+[skills]
+extra_folders = []
+instructions_size = 40000
+list_size = 16000
+max_instructions_chars = 20000
+show_list = true
+
+[plugins.enabled]
+
+[plugins.marketplaces]
+
+[index]
+enabled = true
+symbol_navigation = true
+read_source_by_symbol = true
+implementation_search = true
+languages = []
+max_file_bytes = 2000000
+build_attention_after_seconds = 300
+queue_attention_after_seconds = 300
+include_hidden = false
+only_project_folders = true
+include_paths = []
+exclude_paths = []
+include_kinds = []
+exclude_kinds = []
+pause_above_files = 20000
+when_to_index = "ask"
+in_memory = false
+vendor_tiering = false
+relevant_code_first = true
+semantic_search_enabled = true
+check_references_after_rename = true
+auto_skip_ineligible = true
+
+[worktree]
+branch_prefix = "tirion/"
+default_exit = "ask"
+cleanup = "on-launch"
+ask_before_archive = true
+
+[storage]
+write_safety = "fast"
+
+[prompt_cache]
+mode = "auto"
+explain_misses = false
+instruction_changes_last = true
+shared_instructions_first = true
+warm_while_typing = true
+
+[tools]
+allow_raw_command_output = true
+checkpoints_enabled = false
+encourage_grouped_calls = true
+checkpoint_retention_days = 7
+checkpoint_max_file_bytes = 2097152
+checkpoint_cleanup_min_interval_seconds = 3600
+tool_descriptions = "hybrid"
+repair_tool_arguments = true
+accept_other_tool_names = true
+path_correction_suggestions = true
+reuse_unchanged_reads = true
+run_duplicate_calls_once = true
+command_summaries_enabled = true
+command_noise_filters_enabled = true
+text_output_compression = true
+plain_text_results = true
+edit_files_changed_since_read = true
+source_code_outlines = true
+boilerplate_collapse = true
+search_saved_output = true
+edit_files_found_by_search = true
+edit_files_seen_in_shell_output = true
+wait_longer_for_checks = true
+record_check_results = true
+image_downscale = true
+read_line_numbers = "sparse"
+load_powershell_profile = false
+preload = []
+load_on_demand = []
+hide_from_agent = []
+
+[tools.command_summaries]
+cargo = true
+rustc = true
+mvn = true
+gradle = true
+gcc = true
+clang = true
+cmake = true
+make = true
+ninja = true
+dotnet = true
+tsc = true
+vue_tsc = true
+webpack = true
+rollup = true
+esbuild = true
+vite = true
+next = true
+go = true
+swift = true
+xcodebuild = true
+nextest = true
+ctest = true
+jest = true
+vitest = true
+mocha = true
+ava = true
+jasmine = true
+bun_test = true
+playwright = true
+pytest = true
+rake = true
+rails = true
+rspec = true
+phpunit = true
+clippy = true
+clang_tidy = true
+clang_format = true
+cppcheck = true
+eslint = true
+biome = true
+prettier = true
+mypy = true
+ruff = true
+rubocop = true
+phpstan = true
+pint = true
+golangci_lint = true
+shellcheck = true
+sonar = true
+prisma = true
+pnpm = true
+pip = true
+uv_pip = true
+git = true
+gt = true
+gh = true
+github_mcp_list_issues = true
+github_mcp_search_issues = true
+github_mcp_list_pull_requests = true
+github_mcp_search_pull_requests = true
+github_mcp_get_issue = true
+github_mcp_list_commits = true
+github_mcp_search_commits = true
+github_mcp_list_branches = true
+github_mcp_list_tags = true
+glab = true
+aws = true
+gcloud = true
+az = true
+terraform = true
+docker = true
+kubectl = true
+tail = true
+head = true
+cat = true
+less = true
+grep = true
+zcat = true
+bat = true
+
+[tools.command_noise_filters]
+mvn = true
+gradle = true
+dotnet = true
+go = true
+cmake = true
+make = true
+ninja = true
+swift = true
+xcodebuild = true
+bazel = true
+meson = true
+scons = true
+buck2 = true
+deno = true
+grunt = true
+gulp = true
+stack = true
+cabal = true
+mix = true
+lerna = true
+sbt = true
+turbo = true
+pest = true
+paratest = true
+cypress = true
+tox = true
+k6 = true
+locust = true
+ab = true
+golangci_lint = true
+tflint = true
+black = true
+isort = true
+pylint = true
+bandit = true
+semgrep = true
+pre_commit = true
+npm = true
+pnpm = true
+yarn = true
+bun = true
+apt = true
+yum = true
+dnf = true
+nuget = true
+composer = true
+conda = true
+mamba = true
+flutter = true
+dart = true
+brew = true
+nix_build = true
+nix_env = true
+nix_store = true
+nix_channel = true
+nix_collect_garbage = true
+nix = true
+poetry = true
+bundler = true
+git = true
+gt = true
+ansible = true
+ansible_playbook = true
+chef_client = true
+chef_solo = true
+puppet = true
+salt = true
+salt_call = true
+helm = true
+docker = true
+terragrunt = true
+packer = true
+vagrant = true
+alembic = true
+flyway = true
+dbt = true
+systemctl = true
+curl = true
+wget = true
+ffmpeg = true
+ffprobe = true
+powershell = true
+
+[browser.connections]
+enabled = true
+setup_reminders = true
+
+[computer_use]
+
+[hooks]
+enabled = true
+skills_enabled = false
+
+[update]
+check_enabled = true
+self_update_enabled = true
+channel = "release"
+
+[integrations.herdr]
+auto_install = true
+
+[service]
+idle_exit_minutes = 10
+session_unload_minutes = 30
+start_at_login = false
+quit_with_running_work = "ask"
+clear_with_running_work = "ask"
+in_process = false
+
+[desktop]
+appearance = "system"
+intensity = "standard"
+increase_contrast = false
+font = "inter"
+code_font = "jetbrains-mono"
+zoom = 100
+reading_zoom = 100
+notifications = false
+prompt_rail = true
+terminal_scrollback = 10000
+terminal_font_size = 13
+terminal_copy_on_select = false
+web_picture_hosts = []
+editor_auto_save = "focus_change"
+editor_auto_save_delay_ms = 1000
+editor_open_in_edit_mode = false
+editor_font_size = 12
+editor_word_wrap = "prose"
+editor_tab_size = 4
+editor_insert_spaces = true
+editor_detect_indentation = true
+editor_line_numbers = true
+editor_trim_trailing_whitespace = "off"
+editor_insert_final_newline = false
+editor_show_whitespace = false
+editor_rulers = []
+editor_indent_guides = true
+editor_scroll_past_end = true
+editor_matching_brackets = true
+editor_highlight_occurrences = true
+default_app_offer = "ask"
+dictation_language = "auto"
+dictation_send_on_stop = false
+dictation_silence_timeout = "60s"
+dictation_show_controls = true
+
+[terminal]
+default_shell = ""
+
+[automations]
+enabled = true
+sessions_a_day = 30
+cost_a_day_usd = 50.0
+runs_at_once = 5
+wake_up_every = "30m"
+events_every = "10m"
+history_retention_days = 90
+wake_computer = false
+crontab_by_hand = false
+notices = true
+
+[slack_answers]
+enabled = false
+send = ["permissions", "questions"]
+send_after_seconds = 30
+chat = false
+
+[vortex]
+enabled = false
+connection_configured = false
+connection_count = 0
+project_configured = false
+
+[vortex.guide]
+dependencies = true
+coding_guidelines = true
+intended_architecture = true
+
+[vortex.verify]
+agentic_analysis = true
+rule_descriptions = true
+
+[responses]
+detail = "normal"
+adaptive_detail = true
+progress_updates = false
+
+[tui]
+active_turn_input = "steer"
+send_key = "enter"
+refresh_interval_ms = 50
+tool_output_detail = "compact"
+new_entries = "folded"
+reduce_flicker = "auto"
+keyboard_protocol = "auto"
+iterm2_editing_shortcuts = "auto"
+motion = "full"
+background = "dark"
+theme = "tirion"
+spinner_base_period_ms = 400
+show_reasoning_details = true
+group_consecutive_tool_calls = true
+work_folds = true
+status_line_use_colors = true
+show_system_load_indicator = true
+shortcut_tips = true
+checklist_collapse_delay_seconds = 10
+next_keys = "after_pause"
+next_keys_delay_ms = 500
+focus = false
+attention_alert = "system_notification"
+terminal_tab_progress = false
+agent_host_status = true
+persist_prompt_history = true
+copy_on_select = true
+hover_hints = false
+shell_diff_display = "folded"
+copy_format = "markdown"
+print_transcript_on_exit = false
+welcome_logo = true
+prompt_tint = true
+paste_shape = "ask"
+
+[tui.command_center]
+recent_days = 7
+
+[provider_profiles.chatgpt]
+service = "openai_codex"
+
+[provider_profiles.chatgpt.authentication.primary]
+source = "oauth"
+scope = "user"
+id = "TIRION_CREDENTIAL_D0BE0BD2844FD0C01D32A877FCC89ED4"
+
+[provider_profiles.google]
+service = "google"
+
+[provider_profiles.google.authentication.primary]
+source = "stored"
+scope = "user"
+key = "TIRION_CREDENTIAL_F3FFCFBC69B54C4BB27C2EE5BD84DAF4"
+
+[provider_profiles.groq]
+service = "groq"
+
+[provider_profiles.groq.authentication.primary]
+source = "stored"
+scope = "user"
+key = "TIRION_CREDENTIAL_D827DED49CF77FC9CDA03FB99C0876CB"
+
+[provider_profiles.openrouter]
+service = "openrouter"
+
+[provider_profiles.openrouter.authentication.primary]
+source = "stored"
+scope = "user"
+key = "TIRION_CREDENTIAL_45C91F4F64326260E98D3454FCAB121A"
+
+[model_profiles.allam-2-7b]
+provider_profile = "groq"
+base_model = "allam-2-7b"
+
+[model_profiles.gemini-helium]
+provider_profile = "google"
+base_model = "gemini-helium"
+
+[model_profiles.gpt-6-1-sol]
+provider_profile = "chatgpt"
+base_model = "gpt-6.1-sol"
+
+[model_profiles.prime-intellect-intellect-4-free]
+provider_profile = "openrouter"
+base_model = "prime-intellect/intellect-4:free"
+reasoning_effort = "low"
+
+[roles]
+build = "gpt-6-1-sol"
+ask = "google/gemini-3.1-flash-lite"
+selection_version = 1

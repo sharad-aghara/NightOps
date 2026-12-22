@@ -1,0 +1,1033 @@
+{
+  "schema": 1,
+  "command": "providers.models",
+  "data": {
+    "provider": "google",
+    "vendor": "google",
+    "catalog_status": null,
+    "catalog_stale": null,
+    "models": [
+      {
+        "id": "gemini-2.5-pro",
+        "profile": "strong",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "pricing": {
+          "input_usd_micros_per_mtok": 1500000,
+          "output_usd_micros_per_mtok": 7500000,
+          "cache_read_usd_micros_per_mtok": 150000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [
+            {
+              "over_tokens": 200000,
+              "input_usd_micros_per_mtok": 2500000,
+              "output_usd_micros_per_mtok": 15000000,
+              "cache_read_usd_micros_per_mtok": 250000,
+              "cache_write_usd_micros_per_mtok": null,
+              "cache_write_1h_usd_micros_per_mtok": null
+            }
+          ],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "context_overflow.200000.input": "bundled",
+            "context_overflow.200000.output": "bundled",
+            "context_overflow.200000.threshold": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-3.1-pro-preview",
+        "profile": "strong",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "pricing": {
+          "input_usd_micros_per_mtok": 2000000,
+          "output_usd_micros_per_mtok": 12000000,
+          "cache_read_usd_micros_per_mtok": 200000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [
+            {
+              "over_tokens": 200000,
+              "input_usd_micros_per_mtok": 4000000,
+              "output_usd_micros_per_mtok": 18000000,
+              "cache_read_usd_micros_per_mtok": 400000,
+              "cache_write_usd_micros_per_mtok": null,
+              "cache_write_1h_usd_micros_per_mtok": null
+            }
+          ],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "models_dev",
+            "context_overflow.200000.cache_read_usd_micros_per_mtok": "models_dev",
+            "context_overflow.200000.cache_write_1h_usd_micros_per_mtok": "bundled",
+            "context_overflow.200000.cache_write_usd_micros_per_mtok": "bundled",
+            "context_overflow.200000.input": "models_dev",
+            "context_overflow.200000.output": "models_dev",
+            "context_overflow.200000.threshold": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-4-argon",
+        "profile": "strong",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 32768,
+        "pricing": {
+          "input_usd_micros_per_mtok": 4000000,
+          "output_usd_micros_per_mtok": 20000000,
+          "cache_read_usd_micros_per_mtok": 200000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-4-carbon",
+        "profile": "strong",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 32768,
+        "pricing": {
+          "input_usd_micros_per_mtok": 4000000,
+          "output_usd_micros_per_mtok": 20000000,
+          "cache_read_usd_micros_per_mtok": 200000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-4-hydrogen",
+        "profile": "balanced",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "pricing": {
+          "input_usd_micros_per_mtok": 1500000,
+          "output_usd_micros_per_mtok": 7500000,
+          "cache_read_usd_micros_per_mtok": 75000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-4-neon",
+        "profile": "strong",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "pricing": {
+          "input_usd_micros_per_mtok": 3000000,
+          "output_usd_micros_per_mtok": 15000000,
+          "cache_read_usd_micros_per_mtok": 150000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-3.1-flash-lite",
+        "profile": "cheap",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "pricing": {
+          "input_usd_micros_per_mtok": 250000,
+          "output_usd_micros_per_mtok": 1500000,
+          "cache_read_usd_micros_per_mtok": 25000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-3.5-flash",
+        "profile": "balanced",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "pricing": {
+          "input_usd_micros_per_mtok": 1500000,
+          "output_usd_micros_per_mtok": 9000000,
+          "cache_read_usd_micros_per_mtok": 150000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-2.5-flash",
+        "profile": "balanced",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "pricing": {
+          "input_usd_micros_per_mtok": 300000,
+          "output_usd_micros_per_mtok": 2500000,
+          "cache_read_usd_micros_per_mtok": 30000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-2.5-flash-lite",
+        "profile": "cheap",
+        "lifecycle": "active",
+        "context_window": 1048576,
+        "max_output_tokens": 65536,
+        "pricing": {
+          "input_usd_micros_per_mtok": 100000,
+          "output_usd_micros_per_mtok": 400000,
+          "cache_read_usd_micros_per_mtok": 10000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": true
+        },
+        "reasoning_control": "efforts",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemma-4-31b-it",
+        "profile": "cheap",
+        "lifecycle": "active",
+        "context_window": 262144,
+        "max_output_tokens": 32768,
+        "pricing": {
+          "input_usd_micros_per_mtok": 0,
+          "output_usd_micros_per_mtok": 0,
+          "cache_read_usd_micros_per_mtok": null,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": false
+        },
+        "reasoning_control": "switch",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemma-4-26b-a4b-it",
+        "profile": "cheap",
+        "lifecycle": "active",
+        "context_window": 262144,
+        "max_output_tokens": 32768,
+        "pricing": {
+          "input_usd_micros_per_mtok": 0,
+          "output_usd_micros_per_mtok": 0,
+          "cache_read_usd_micros_per_mtok": null,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "context_overflow": "bundled",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "capabilities": {
+          "streaming": true,
+          "tool_calling": true,
+          "json_mode": true,
+          "vision": true,
+          "response_state": false,
+          "reasoning_tokens": true,
+          "reasoning_effort": true,
+          "text_verbosity": false,
+          "prompt_caching": false
+        },
+        "reasoning_control": "switch",
+        "max_context_window": null,
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [],
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference"
+      },
+      {
+        "id": "gemini-3-flash-preview",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 500000,
+          "output_usd_micros_per_mtok": 3000000,
+          "cache_read_usd_micros_per_mtok": 50000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-3.1-pro-preview-customtools",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 2000000,
+          "output_usd_micros_per_mtok": 12000000,
+          "cache_read_usd_micros_per_mtok": 200000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [
+            {
+              "over_tokens": 200000,
+              "input_usd_micros_per_mtok": 4000000,
+              "output_usd_micros_per_mtok": 18000000,
+              "cache_read_usd_micros_per_mtok": 400000,
+              "cache_write_usd_micros_per_mtok": null,
+              "cache_write_1h_usd_micros_per_mtok": null
+            }
+          ],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "models_dev",
+            "context_overflow.200000.input": "models_dev",
+            "context_overflow.200000.output": "models_dev",
+            "context_overflow.200000.threshold": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-3.5-flash-lite",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 300000,
+          "output_usd_micros_per_mtok": 2500000,
+          "cache_read_usd_micros_per_mtok": 30000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-3.6-flash",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 1500000,
+          "output_usd_micros_per_mtok": 7500000,
+          "cache_read_usd_micros_per_mtok": 150000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-3.7-flash",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 1500000,
+          "output_usd_micros_per_mtok": 7500000,
+          "cache_read_usd_micros_per_mtok": 150000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-3.8-flash",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 1500000,
+          "output_usd_micros_per_mtok": 7500000,
+          "cache_read_usd_micros_per_mtok": 150000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-flash-latest",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 1500000,
+          "output_usd_micros_per_mtok": 7500000,
+          "cache_read_usd_micros_per_mtok": 150000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-flash-lite-latest",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 300000,
+          "output_usd_micros_per_mtok": 2500000,
+          "cache_read_usd_micros_per_mtok": 30000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-helium",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 1500000,
+          "output_usd_micros_per_mtok": 7500000,
+          "cache_read_usd_micros_per_mtok": 75000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "reasoning_control": "efforts"
+      },
+      {
+        "id": "gemini-pro-latest",
+        "backing_model_id": null,
+        "source": "models_dev",
+        "listed_by_live_catalog": false,
+        "available_for_route": false,
+        "route_evidence": "reference",
+        "not_loaded": false,
+        "loads_on_first_use": false,
+        "context_window": 1048576,
+        "max_context_window": null,
+        "max_output_tokens": 65536,
+        "open_weight": false,
+        "pricing": {
+          "input_usd_micros_per_mtok": 2000000,
+          "output_usd_micros_per_mtok": 12000000,
+          "cache_read_usd_micros_per_mtok": 200000,
+          "cache_write_usd_micros_per_mtok": null,
+          "cache_write_1h_usd_micros_per_mtok": null,
+          "context_overflow": [
+            {
+              "over_tokens": 200000,
+              "input_usd_micros_per_mtok": 4000000,
+              "output_usd_micros_per_mtok": 18000000,
+              "cache_read_usd_micros_per_mtok": 400000,
+              "cache_write_usd_micros_per_mtok": null,
+              "cache_write_1h_usd_micros_per_mtok": null
+            }
+          ],
+          "origin": "models_dev_reference",
+          "field_sources": {
+            "cache_read": "models_dev",
+            "context_overflow": "models_dev",
+            "context_overflow.200000.input": "models_dev",
+            "context_overflow.200000.output": "models_dev",
+            "context_overflow.200000.threshold": "models_dev",
+            "input": "models_dev",
+            "output": "models_dev"
+          },
+          "estimate_only": true
+        },
+        "confirmed_capabilities": [
+          "tool_calling",
+          "vision",
+          "reasoning_tokens",
+          "reasoning_effort",
+          "prompt_caching",
+          "json_mode"
+        ],
+        "default_reasoning_effort": null,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "reasoning_control": "efforts"
+      }
+    ]
+  }
+}

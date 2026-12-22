@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "command": "config.validate",
+  "data": {
+    "strict": true,
+    "ok": true,
+    "dropped": 0,
+    "findings": [],
+    "unread_tiers": [],
+    "notes": []
+  }
+}

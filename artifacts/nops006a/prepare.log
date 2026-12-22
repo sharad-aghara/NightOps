@@ -1,0 +1,6 @@
+
+> nightops@1.0.0 repair:demo
+> node --env-file-if-exists=.env --import tsx scripts/demo-repair.ts --prepare-only
+
+.env not found. Continuing without it.
+{"baseline":"regression failed as expected","workspace":"/mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repair-2026-12-22T16-15-03-153Z","directory":"/mnt/e/Code/WeMakeDevs/NightOps/artifacts/nops006a/2026-12-22T16-15-03-153Z"}

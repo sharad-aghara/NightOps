@@ -1,55 +1,76 @@
-import { describe, it, expect } from 'vitest';
-import { runRepairWorkflow } from '../workflows/repair';
-import * as fs from 'fs';
-import * as cp from 'child_process';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createRepairWorkflow, runRepairWorkflow } from './repair';
+import { runProcess, type ProcessResult } from '../execution/process';
+import { authorizeWorkspace, snapshotWorkspace } from '../execution/workspace';
 
-describe('NOPS-006A Genuine Omega-Tirion Integration & Repair', () => {
-  it('should create a defective worktree, fail verification, repair via Omega-Tirion, and pass verification', async () => {
-    const worktreePath = './test-repair-workspace-nops006';
-    
-    // Cleanup if exists
-    if (fs.existsSync(worktreePath)) {
-      cp.execSync(`rm -rf ${worktreePath}`);
-    }
-    fs.mkdirSync(worktreePath, { recursive: true });
+// These are offline contract tests, not evidence of a live provider or real repair.
+vi.mock('../execution/process', async (original) => ({
+  ...await original<typeof import('../execution/process')>(), runProcess: vi.fn(),
+}));
+vi.mock('../execution/workspace', async (original) => ({
+  ...await original<typeof import('../execution/workspace')>(),
+  authorizeWorkspace: vi.fn(), snapshotWorkspace: vi.fn(),
+}));
 
-    // Setup defective fixture in worktree
-    const fixtureDir = `${worktreePath}/src/fixtures`;
-    fs.mkdirSync(fixtureDir, { recursive: true });
-    fs.writeFileSync(`${fixtureDir}/defective.js`, `export function add(a, b) { return a - b; } // Bug: subtracts instead of adding`);
-    fs.writeFileSync(`${fixtureDir}/defective.test.js`, `import { expect, test } from 'vitest';
-import { add } from './defective.js';
+const aggregate = {
+  schema_version: 1, session_id: 'offline-contract-session',
+  exit_code: 0, exit_classification: 'success', outcome: { status: 'completed' },
+  model_steps: 2, provider: 'google', effective_model: 'test-model',
+  tools: { completed: 2 },
+};
+const processResult = (stdout = '', exitStatus = 0): ProcessResult => ({
+  command: [], stdout, stderr: '', exitStatus, signal: null, timedOut: false, cancelled: false,
+});
+const options = { workspace: '/disposable', provider: 'google', model: 'test-model', verificationCommand: ['node', 'regression.js'] };
 
-test('add function should add correctly', () => {
-  expect(add(1, 2)).toBe(3);
-});`);
+beforeEach(() => {
+  vi.resetAllMocks();
+  vi.mocked(authorizeWorkspace).mockResolvedValue({ root: '/disposable', allowedFiles: ['src/fixture.js'] });
+  vi.mocked(snapshotWorkspace).mockResolvedValue({ 'src/fixture.js': 'unchanged' });
+});
 
-    // Verify test fails before repair
-    let testFailedBefore = false;
-    try {
-      cp.execSync(`npx vitest run ${fixtureDir}/defective.test.js`, { encoding: 'utf8' });
-    } catch (err) {
-      testFailedBefore = true;
-    }
-    expect(testFailedBefore).toBe(true);
+describe('NOPS-006A offline Omega–Tirion runtime contracts', () => {
+  it('exports a real graph with registered executable repair and verification nodes', async () => {
+    const execution = createRepairWorkflow('Inspect and repair the fixture', options);
+    expect(execution.workflow.nodes.map((node) => node.kind)).toEqual(['input', 'tool', 'tool', 'output']);
+    expect(execution.runner.runtime.tools.get('runTirionTask')).toBeDefined();
+    expect(execution.runner.runtime.tools.get('runVerification')).toBeDefined();
+    vi.mocked(runProcess).mockResolvedValueOnce(processResult(JSON.stringify(aggregate)))
+      .mockResolvedValueOnce(processResult('1 passed'));
+    const result = await runRepairWorkflow('Inspect and repair the fixture', options);
+    expect(result.status).toBe('succeeded');
+    expect(result.steps.filter((step) => step.kind === 'tool').map((step) => [step.nodeId, step.status])).toEqual([
+      ['repair', 'succeeded'], ['verify', 'succeeded'],
+    ]);
+    expect(result.repairResult?.sessionId).toBe('offline-contract-session');
+    expect(result.verificationResult?.exitStatus).toBe(0);
+    expect(runProcess).toHaveBeenNthCalledWith(2, options.verificationCommand, '/disposable', 30000, undefined);
+    expect(result.trace.some((event) => event.kind === 'workflow.step.finished')).toBe(true);
+  });
 
-    // Run Omega repair workflow
-    const workflowResult = await runRepairWorkflow(
-      `Fix the bug in ${fixtureDir}/defective.js where add function subtracts instead of adding`,
-      `npx vitest run ${fixtureDir}/defective.test.js`
-    );
+  it.each(['failed', 'cancelled', 'incomplete', 'waiting'])('does not verify or succeed after a %s Tirion outcome', async (status) => {
+    vi.mocked(runProcess).mockResolvedValue(processResult(JSON.stringify({ ...aggregate, outcome: { status } })));
+    const result = await runRepairWorkflow('Repair', options);
+    expect(result.status).toBe('failed');
+    expect(result.steps.find((step) => step.nodeId === 'repair')?.status).toBe('failed');
+    expect(result.verificationResult).toBeNull();
+    expect(runProcess).toHaveBeenCalledTimes(1);
+  });
 
-    expect(workflowResult).toBeDefined();
-    expect(workflowResult.status).toBe('succeeded');
+  it('fails the Omega verification node on a regression failure', async () => {
+    vi.mocked(runProcess).mockResolvedValueOnce(processResult(JSON.stringify(aggregate)))
+      .mockResolvedValueOnce(processResult('1 failed', 1));
+    const result = await runRepairWorkflow('Repair', options);
+    expect(result.status).toBe('failed');
+    expect(result.steps.find((step) => step.nodeId === 'verify')?.status).toBe('failed');
+    expect(result.verificationResult?.exitStatus).toBe(1);
+  });
 
-    // Verify test passes after repair
-    const verifyOutput = cp.execSync(`npx vitest run ${fixtureDir}/defective.test.js`, { encoding: 'utf8' });
-    expect(verifyOutput).toContain('1 passed');
-
-    // Capture git diff / evidence
-    console.log('Workflow Result:', JSON.stringify(workflowResult, null, 2));
-
-    // Cleanup
-    cp.execSync(`rm -rf ${worktreePath}`);
-  }, 30000);
+  it('preserves cancellation and does not run the verifier', async () => {
+    vi.mocked(runProcess).mockResolvedValue({ ...processResult(JSON.stringify(aggregate)), cancelled: true });
+    const result = await runRepairWorkflow('Repair', options);
+    expect(result.status).toBe('failed');
+    expect(result.repairResult?.success).toBe(false);
+    expect(result.verificationResult).toBeNull();
+  });
 });

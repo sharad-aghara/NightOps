@@ -1,0 +1,16 @@
+{
+  "workspace": "/mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repository-f7f172b9-c85a-40c7-93aa-f4b807c4a6eb",
+  "sourceRevision": "7f285d09e94dbd0b9059c749ea81067239fc030c",
+  "verificationCommand": [
+    "/usr/bin/node",
+    "--test",
+    "src/repository-sample/cart.test.cjs"
+  ],
+  "allowedFiles": [
+    "src/repository-sample/cart.cjs"
+  ],
+  "protectedHashes": {
+    "src/repository-sample/cart.test.cjs": "fe1774d6a5b11142428c22652209d4c7a2c4992646b72c0c324f5bf82ae8a49b"
+  },
+  "purpose": "deliberately-defective-sample-not-production"
+}

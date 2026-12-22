@@ -1,0 +1,6 @@
+
+> nightops@1.0.0 repair
+> node --env-file-if-exists=.env --import tsx src/run-repair.ts The existing fixture regression test fails. Inspect its test and source, diagnose the defect, and repair only the authorized source file. Preserve every test.
+
+.env not found. Continuing without it.
+{"status":"succeeded","sessionId":"sess_f7cbd56aaa7b8d9a","evidenceDirectory":"/mnt/e/Code/WeMakeDevs/NightOps/artifacts/nops006a/2026-12-22T16-15-03-153Z"}

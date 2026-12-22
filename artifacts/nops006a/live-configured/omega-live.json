@@ -1,0 +1,986 @@
+{
+  "provider": "google",
+  "model": "gemini-3.1-flash-lite",
+  "result": {
+    "id": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+    "workflowId": "nightops-genuine-live-model-smoke",
+    "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:39:30.743Z",
+    "endedAt": "2026-12-22T17:39:32.672Z",
+    "supersteps": 3,
+    "output": "NIGHTOPS_OMEGA_LIVE_OK",
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-22T17:39:30.747Z",
+        "endedAt": "2026-12-22T17:39:30.757Z",
+        "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+        "output": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+      },
+      {
+        "nodeId": "model",
+        "kind": "agent",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-22T17:39:30.762Z",
+        "endedAt": "2026-12-22T17:39:32.659Z",
+        "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+        "output": {
+          "id": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+          "agentId": "live-smoke",
+          "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+          "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+          "content": "NIGHTOPS_OMEGA_LIVE_OK",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "runtimeRunId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+        "runtimeTraceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059"
+      },
+      {
+        "nodeId": "final",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-22T17:39:32.669Z",
+        "endedAt": "2026-12-22T17:39:32.671Z",
+        "input": "NIGHTOPS_OMEGA_LIVE_OK",
+        "output": "NIGHTOPS_OMEGA_LIVE_OK"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "workflow_checkpoint_27ebc1a2-ab81-481b-9fbb-4a92db68fa98",
+        "phase": "after_superstep",
+        "superstep": 0,
+        "createdAt": "2026-12-22T17:39:30.761Z",
+        "completedNodeIds": [
+          "input"
+        ],
+        "scheduledNodeIds": [
+          "input"
+        ],
+        "matchedEdgeIds": [
+          "input-model"
+        ],
+        "nextNodeIds": [
+          "model"
+        ],
+        "state": {
+          "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "nodes": {
+            "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+          },
+          "steps": [
+            {
+              "nodeId": "input",
+              "kind": "input",
+              "status": "succeeded",
+              "superstep": 0,
+              "startedAt": "2026-12-22T17:39:30.747Z",
+              "endedAt": "2026-12-22T17:39:30.757Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+            }
+          ]
+        },
+        "graphFingerprint": "4098c57d0f173271bc6749affc8dc186d6c7d769838cac251330a017ec8be87b"
+      },
+      {
+        "id": "workflow_checkpoint_d88ae44a-094a-49d8-b326-3747b7466a30",
+        "phase": "after_superstep",
+        "superstep": 1,
+        "createdAt": "2026-12-22T17:39:32.660Z",
+        "completedNodeIds": [
+          "input",
+          "model"
+        ],
+        "scheduledNodeIds": [
+          "input",
+          "model"
+        ],
+        "matchedEdgeIds": [
+          "input-model",
+          "model-final"
+        ],
+        "nextNodeIds": [
+          "final"
+        ],
+        "state": {
+          "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "nodes": {
+            "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+            "model": {
+              "id": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+              "agentId": "live-smoke",
+              "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+              "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+              "content": "NIGHTOPS_OMEGA_LIVE_OK",
+              "toolResults": [],
+              "learningItems": 0,
+              "memoriesWritten": 0
+            }
+          },
+          "steps": [
+            {
+              "nodeId": "input",
+              "kind": "input",
+              "status": "succeeded",
+              "superstep": 0,
+              "startedAt": "2026-12-22T17:39:30.747Z",
+              "endedAt": "2026-12-22T17:39:30.757Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+            },
+            {
+              "nodeId": "model",
+              "kind": "agent",
+              "status": "succeeded",
+              "superstep": 1,
+              "startedAt": "2026-12-22T17:39:30.762Z",
+              "endedAt": "2026-12-22T17:39:32.659Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": {
+                "id": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+                "agentId": "live-smoke",
+                "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+                "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+                "content": "NIGHTOPS_OMEGA_LIVE_OK",
+                "toolResults": [],
+                "learningItems": 0,
+                "memoriesWritten": 0
+              },
+              "runtimeRunId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+              "runtimeTraceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059"
+            }
+          ]
+        },
+        "graphFingerprint": "4098c57d0f173271bc6749affc8dc186d6c7d769838cac251330a017ec8be87b"
+      },
+      {
+        "id": "workflow_checkpoint_2a38a6a1-759a-4ddd-9c4d-0751c92f1aba",
+        "phase": "after_superstep",
+        "superstep": 2,
+        "createdAt": "2026-12-22T17:39:32.671Z",
+        "completedNodeIds": [
+          "input",
+          "model",
+          "final"
+        ],
+        "scheduledNodeIds": [
+          "input",
+          "model",
+          "final"
+        ],
+        "matchedEdgeIds": [
+          "input-model",
+          "model-final"
+        ],
+        "nextNodeIds": [],
+        "state": {
+          "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "nodes": {
+            "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+            "model": {
+              "id": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+              "agentId": "live-smoke",
+              "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+              "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+              "content": "NIGHTOPS_OMEGA_LIVE_OK",
+              "toolResults": [],
+              "learningItems": 0,
+              "memoriesWritten": 0
+            },
+            "final": "NIGHTOPS_OMEGA_LIVE_OK"
+          },
+          "steps": [
+            {
+              "nodeId": "input",
+              "kind": "input",
+              "status": "succeeded",
+              "superstep": 0,
+              "startedAt": "2026-12-22T17:39:30.747Z",
+              "endedAt": "2026-12-22T17:39:30.757Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+            },
+            {
+              "nodeId": "model",
+              "kind": "agent",
+              "status": "succeeded",
+              "superstep": 1,
+              "startedAt": "2026-12-22T17:39:30.762Z",
+              "endedAt": "2026-12-22T17:39:32.659Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": {
+                "id": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+                "agentId": "live-smoke",
+                "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+                "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+                "content": "NIGHTOPS_OMEGA_LIVE_OK",
+                "toolResults": [],
+                "learningItems": 0,
+                "memoriesWritten": 0
+              },
+              "runtimeRunId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+              "runtimeTraceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059"
+            },
+            {
+              "nodeId": "final",
+              "kind": "output",
+              "status": "succeeded",
+              "superstep": 2,
+              "startedAt": "2026-12-22T17:39:32.669Z",
+              "endedAt": "2026-12-22T17:39:32.671Z",
+              "input": "NIGHTOPS_OMEGA_LIVE_OK",
+              "output": "NIGHTOPS_OMEGA_LIVE_OK"
+            }
+          ]
+        },
+        "graphFingerprint": "4098c57d0f173271bc6749affc8dc186d6c7d769838cac251330a017ec8be87b"
+      },
+      {
+        "id": "workflow_checkpoint_24060152-a0ed-4154-b19d-fd3d1f6bf979",
+        "phase": "finished",
+        "superstep": 2,
+        "createdAt": "2026-12-22T17:39:32.672Z",
+        "completedNodeIds": [
+          "input",
+          "model",
+          "final"
+        ],
+        "scheduledNodeIds": [
+          "input",
+          "model",
+          "final"
+        ],
+        "matchedEdgeIds": [
+          "input-model",
+          "model-final"
+        ],
+        "nextNodeIds": [],
+        "state": {
+          "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "nodes": {
+            "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+            "model": {
+              "id": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+              "agentId": "live-smoke",
+              "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+              "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+              "content": "NIGHTOPS_OMEGA_LIVE_OK",
+              "toolResults": [],
+              "learningItems": 0,
+              "memoriesWritten": 0
+            },
+            "final": "NIGHTOPS_OMEGA_LIVE_OK"
+          },
+          "steps": [
+            {
+              "nodeId": "input",
+              "kind": "input",
+              "status": "succeeded",
+              "superstep": 0,
+              "startedAt": "2026-12-22T17:39:30.747Z",
+              "endedAt": "2026-12-22T17:39:30.757Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+            },
+            {
+              "nodeId": "model",
+              "kind": "agent",
+              "status": "succeeded",
+              "superstep": 1,
+              "startedAt": "2026-12-22T17:39:30.762Z",
+              "endedAt": "2026-12-22T17:39:32.659Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": {
+                "id": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+                "agentId": "live-smoke",
+                "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+                "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+                "content": "NIGHTOPS_OMEGA_LIVE_OK",
+                "toolResults": [],
+                "learningItems": 0,
+                "memoriesWritten": 0
+              },
+              "runtimeRunId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+              "runtimeTraceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059"
+            },
+            {
+              "nodeId": "final",
+              "kind": "output",
+              "status": "succeeded",
+              "superstep": 2,
+              "startedAt": "2026-12-22T17:39:32.669Z",
+              "endedAt": "2026-12-22T17:39:32.671Z",
+              "input": "NIGHTOPS_OMEGA_LIVE_OK",
+              "output": "NIGHTOPS_OMEGA_LIVE_OK"
+            }
+          ]
+        },
+        "graphFingerprint": "4098c57d0f173271bc6749affc8dc186d6c7d769838cac251330a017ec8be87b"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "id": "evt_6d956dc0-0f92-44ed-88f6-aab71167a2d9",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.started",
+      "timestamp": "2026-12-22T17:39:30.745Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "entryNodeIds": [
+          "input"
+        ]
+      }
+    },
+    {
+      "id": "evt_b68a7809-2b32-4c7a-8226-a1fff6fc8e05",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.step.started",
+      "timestamp": "2026-12-22T17:39:30.747Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "input",
+        "kind": "input",
+        "superstep": 0,
+        "maxAttempts": 1
+      }
+    },
+    {
+      "id": "evt_a88c5f45-484e-4a87-af27-fe718b750394",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.step.finished",
+      "timestamp": "2026-12-22T17:39:30.757Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "input",
+        "kind": "input",
+        "superstep": 0,
+        "attempt": 1
+      }
+    },
+    {
+      "id": "evt_834e186d-fa41-4a93-a3c1-304a097b77f5",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "agent.context_lease.created",
+      "timestamp": "2026-12-22T17:39:30.760Z",
+      "data": {
+        "contextLease": {
+          "id": "lease_51396c72-e746-45b8-be61-ef718291e4c6",
+          "issuer": {
+            "id": "workflow:input",
+            "kind": "human",
+            "name": "Input"
+          },
+          "holder": {
+            "id": "agent:live-smoke",
+            "kind": "agent",
+            "agentId": "live-smoke",
+            "name": "Live smoke"
+          },
+          "refs": [
+            {
+              "kind": "trace",
+              "id": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+              "metadata": {
+                "workflowRunId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+                "edgeId": "input-model",
+                "sourceNodeId": "input",
+                "targetNodeId": "model"
+              }
+            }
+          ],
+          "permissions": [
+            "read",
+            "cite"
+          ],
+          "scope": "workflow:nightops-genuine-live-model-smoke",
+          "createdAt": "2026-12-22T17:39:30.760Z",
+          "metadata": {
+            "workflowId": "nightops-genuine-live-model-smoke",
+            "workflowRunId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+            "edgeId": "input-model",
+            "sourceNodeId": "input",
+            "targetNodeId": "model",
+            "sourceKind": "input",
+            "targetKind": "agent"
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_bf875417-f7c7-4fba-80a1-2064f423690e",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "agent.message.sent",
+      "timestamp": "2026-12-22T17:39:30.760Z",
+      "data": {
+        "message": {
+          "id": "msg_982c74a7-7541-4491-8c1a-cdda9303f80d",
+          "conversationId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+          "from": {
+            "id": "workflow:input",
+            "kind": "human",
+            "name": "Input"
+          },
+          "to": {
+            "id": "agent:live-smoke",
+            "kind": "agent",
+            "agentId": "live-smoke",
+            "name": "Live smoke"
+          },
+          "intent": "delegation",
+          "content": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "contentSummary": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "contextRefs": [
+            "lease_51396c72-e746-45b8-be61-ef718291e4c6"
+          ],
+          "traceRefs": [
+            "trace_2c7b6918-b848-4a7b-a098-ce1541dab011"
+          ],
+          "timestamp": "2026-12-22T17:39:30.760Z",
+          "metadata": {
+            "workflowId": "nightops-genuine-live-model-smoke",
+            "workflowRunId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+            "edgeId": "input-model",
+            "sourceNodeId": "input",
+            "targetNodeId": "model",
+            "sourceKind": "input",
+            "targetKind": "agent",
+            "contextLeaseId": "lease_51396c72-e746-45b8-be61-ef718291e4c6"
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_ea6cdfd8-b1cf-4e9a-ab98-324c9162f6a6",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "agent.task.delegated",
+      "timestamp": "2026-12-22T17:39:30.760Z",
+      "data": {
+        "task": {
+          "id": "task_de2b17d4-d4d3-4076-ae83-8d01e9623392",
+          "from": {
+            "id": "workflow:input",
+            "kind": "human",
+            "name": "Input"
+          },
+          "to": {
+            "id": "agent:live-smoke",
+            "kind": "agent",
+            "agentId": "live-smoke",
+            "name": "Live smoke"
+          },
+          "objective": "Execute workflow node 'model' in 'NightOps genuine live model smoke'.",
+          "status": "accepted",
+          "expectedEvidence": [
+            "runtimeRunId",
+            "runtimeTraceId",
+            "workflow.step.finished"
+          ],
+          "contextLeaseIds": [
+            "lease_51396c72-e746-45b8-be61-ef718291e4c6"
+          ],
+          "createdAt": "2026-12-22T17:39:30.760Z",
+          "updatedAt": "2026-12-22T17:39:30.760Z",
+          "metadata": {
+            "workflowId": "nightops-genuine-live-model-smoke",
+            "workflowRunId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+            "edgeId": "input-model",
+            "targetNodeId": "model",
+            "contextLeaseId": "lease_51396c72-e746-45b8-be61-ef718291e4c6"
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_11d3352f-0a25-46d2-ac96-a971fecc108b",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.checkpointed",
+      "timestamp": "2026-12-22T17:39:30.761Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "checkpointId": "workflow_checkpoint_27ebc1a2-ab81-481b-9fbb-4a92db68fa98",
+        "phase": "after_superstep",
+        "superstep": 0,
+        "completedNodeIds": [
+          "input"
+        ],
+        "scheduledNodeIds": [
+          "input"
+        ],
+        "matchedEdgeIds": [
+          "input-model"
+        ],
+        "nextNodeIds": [
+          "model"
+        ]
+      }
+    },
+    {
+      "id": "evt_12b9ea5d-99e2-4a22-a4aa-fefac8fcdca9",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.step.started",
+      "timestamp": "2026-12-22T17:39:30.762Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "model",
+        "kind": "agent",
+        "superstep": 1,
+        "maxAttempts": 1
+      }
+    },
+    {
+      "id": "evt_8a83960c-1c0f-4d7b-b3f0-fd282f1b535d",
+      "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+      "runId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+      "kind": "run.started",
+      "timestamp": "2026-12-22T17:39:30.792Z",
+      "data": {
+        "agentId": "live-smoke",
+        "agentName": "Live smoke",
+        "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f"
+      }
+    },
+    {
+      "id": "evt_56f929c7-93a3-482e-a130-b0b648ff2183",
+      "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+      "runId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+      "kind": "agent.contract.evaluated",
+      "timestamp": "2026-12-22T17:39:30.794Z",
+      "data": {
+        "contract": {
+          "id": "contract_7b1566d2b7f1",
+          "agentId": "live-smoke",
+          "agentName": "Live smoke",
+          "fingerprint": "7b1566d2b7f1f80ef164dda03900693acc67e2286125a20eef99a11d7f56f1d2",
+          "status": "degraded",
+          "generatedAt": "2026-12-22T17:39:30.792Z",
+          "model": {
+            "id": "google:gemini-3.1-flash-lite",
+            "status": "resolved",
+            "supportedModalities": [
+              "text",
+              "image",
+              "file"
+            ]
+          },
+          "modalities": [
+            "text"
+          ],
+          "tools": [],
+          "skills": [],
+          "handoffs": [],
+          "memory": {
+            "enabled": false,
+            "scopes": [],
+            "kinds": [],
+            "sharedBlockIds": [],
+            "writesUserMessages": false,
+            "writesAssistantMessages": false
+          },
+          "learning": {
+            "mode": "candidate",
+            "scopes": [
+              "agent"
+            ],
+            "reviewRequiredFor": [
+              "safety",
+              "procedure"
+            ]
+          },
+          "sandbox": {
+            "mode": "unspecified"
+          },
+          "permissions": {
+            "maxRisk": "none",
+            "approvalRequiredTools": [],
+            "permissionRequirements": [],
+            "authRequirements": [],
+            "evidenceRequiredTools": [],
+            "dataClasses": []
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "sandbox.unspecified",
+              "path": "$.sandbox",
+              "message": "Agent has no sandbox policy; portable runtimes should declare isolation explicitly."
+            },
+            {
+              "severity": "warning",
+              "code": "tools.empty",
+              "path": "$.tools",
+              "message": "Agent declares no tools; serious agents should expose governed capabilities even if narrow."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "evt_b31262c2-b51f-4cee-b75e-18f19f69352e",
+      "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+      "runId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+      "kind": "run.checkpointed",
+      "timestamp": "2026-12-22T17:39:30.800Z",
+      "data": {
+        "checkpointKind": "context_version",
+        "contextVersion": {
+          "id": "ctxrec_7e1cd99fe724dafa7171",
+          "contextVersionId": "ctxv_ddadd1c9",
+          "fingerprint": "7e1cd99fe724dafa7171e6a32c177091476a9264831e2af730226a266bc85ed1",
+          "source": "runtime",
+          "capturedAt": "2026-12-22T17:39:30.798Z",
+          "agentId": "live-smoke",
+          "agentName": "Live smoke",
+          "runId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+          "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+          "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+          "totalEstimatedTokens": 0,
+          "tokenBudget": "unbounded",
+          "omitted": 0,
+          "refs": 0,
+          "blocks": 0,
+          "entries": 0,
+          "rendered": false
+        }
+      }
+    },
+    {
+      "id": "evt_1d7f580c-607a-422c-9249-e02f8304af51",
+      "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+      "runId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+      "kind": "model.requested",
+      "timestamp": "2026-12-22T17:39:30.814Z",
+      "data": {
+        "serverAddress": "generativelanguage.googleapis.com",
+        "serverPort": 443,
+        "model": "google:gemini-3.1-flash-lite",
+        "providerId": "google:gemini-3.1-flash-lite",
+        "requestModel": "gemini-3.1-flash-lite",
+        "turn": 0,
+        "messageCount": 2,
+        "toolCount": 0,
+        "approximateRequestCharacters": 208,
+        "requestShapeCapped": false,
+        "maxOutputTokens": 1024,
+        "editedBy": [
+          "live-evidence"
+        ],
+        "requiredModalities": [
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "evt_419961a4-ff34-4dc8-8e73-88d3f64ead31",
+      "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+      "runId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+      "kind": "model.responded",
+      "timestamp": "2026-12-22T17:39:32.649Z",
+      "data": {
+        "turn": 0,
+        "hasToolCalls": false,
+        "hasHandoff": false,
+        "providerName": "google",
+        "responseModel": "gemini-3.1-flash-lite",
+        "responseId": "0rUqa7j6E4Kl694PsoHk0Ao",
+        "finishReasons": [
+          "stop"
+        ],
+        "usage": {
+          "inputTokens": 28,
+          "outputTokens": 10,
+          "totalTokens": 38
+        }
+      }
+    },
+    {
+      "id": "evt_bfe38a8c-3043-4693-a197-2f609c61c39e",
+      "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+      "runId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+      "kind": "run.finished",
+      "timestamp": "2026-12-22T17:39:32.658Z",
+      "data": {
+        "toolResults": 0,
+        "learningItems": 0,
+        "memoriesWritten": 0
+      }
+    },
+    {
+      "id": "evt_ccf05afd-d9dd-4d03-83e3-fce46ff90096",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.step.finished",
+      "timestamp": "2026-12-22T17:39:32.659Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "model",
+        "kind": "agent",
+        "superstep": 1,
+        "attempt": 1,
+        "agentId": "live-smoke",
+        "runtimeRunId": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+        "runtimeTraceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059"
+      }
+    },
+    {
+      "id": "evt_a2c6c645-4d2a-400e-a792-ec76a2bd32a9",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "agent.context_lease.created",
+      "timestamp": "2026-12-22T17:39:32.659Z",
+      "data": {
+        "contextLease": {
+          "id": "lease_18de02e4-008c-4b7a-ae95-0a82154faf6e",
+          "issuer": {
+            "id": "agent:live-smoke",
+            "kind": "agent",
+            "agentId": "live-smoke",
+            "name": "Live smoke"
+          },
+          "holder": {
+            "id": "workflow:final",
+            "kind": "workflow_node",
+            "name": "Output"
+          },
+          "refs": [
+            {
+              "kind": "trace",
+              "id": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+              "metadata": {
+                "workflowRunId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+                "edgeId": "model-final",
+                "sourceNodeId": "model",
+                "targetNodeId": "final"
+              }
+            }
+          ],
+          "permissions": [
+            "read",
+            "cite"
+          ],
+          "scope": "workflow:nightops-genuine-live-model-smoke",
+          "createdAt": "2026-12-22T17:39:32.659Z",
+          "metadata": {
+            "workflowId": "nightops-genuine-live-model-smoke",
+            "workflowRunId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+            "edgeId": "model-final",
+            "sourceNodeId": "model",
+            "targetNodeId": "final",
+            "sourceKind": "agent",
+            "targetKind": "output"
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_1852434f-17a3-4aa1-a286-a2c22eac4e32",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "agent.message.sent",
+      "timestamp": "2026-12-22T17:39:32.660Z",
+      "data": {
+        "message": {
+          "id": "msg_5347b6e2-29ab-45a2-991d-fef005309fb1",
+          "conversationId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+          "from": {
+            "id": "agent:live-smoke",
+            "kind": "agent",
+            "agentId": "live-smoke",
+            "name": "Live smoke"
+          },
+          "to": {
+            "id": "workflow:final",
+            "kind": "workflow_node",
+            "name": "Output"
+          },
+          "intent": "response",
+          "content": {
+            "id": "run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170",
+            "agentId": "live-smoke",
+            "sessionId": "session_3c5e6e07-d607-4164-b2a9-abea01d5378f",
+            "traceId": "trace_efbc8334-db79-4f08-8f34-a0d2fe45c059",
+            "content": "NIGHTOPS_OMEGA_LIVE_OK",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "contentSummary": "{\"id\":\"run_bff67b1b-a43e-4d54-a55c-0fe46e2d8170\",\"agentId\":\"live-smoke\",\"sessionId\":\"session_3c5e6e07-d607-4164-b2a9-abea01d5378f\",\"traceId\":\"trace_efbc8334-db79-4f08-8f34-a0d2fe45c059\",\"content\":\"NIGHTOPS_OMEGA_LIVE_OK\",\"toolResults\":[],\"l...",
+          "contextRefs": [
+            "lease_18de02e4-008c-4b7a-ae95-0a82154faf6e"
+          ],
+          "traceRefs": [
+            "trace_2c7b6918-b848-4a7b-a098-ce1541dab011"
+          ],
+          "timestamp": "2026-12-22T17:39:32.660Z",
+          "metadata": {
+            "workflowId": "nightops-genuine-live-model-smoke",
+            "workflowRunId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+            "edgeId": "model-final",
+            "sourceNodeId": "model",
+            "targetNodeId": "final",
+            "sourceKind": "agent",
+            "targetKind": "output",
+            "contextLeaseId": "lease_18de02e4-008c-4b7a-ae95-0a82154faf6e"
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_0b58ccca-00e2-4f6b-a887-c206a061f530",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.checkpointed",
+      "timestamp": "2026-12-22T17:39:32.662Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "checkpointId": "workflow_checkpoint_d88ae44a-094a-49d8-b326-3747b7466a30",
+        "phase": "after_superstep",
+        "superstep": 1,
+        "completedNodeIds": [
+          "input",
+          "model"
+        ],
+        "scheduledNodeIds": [
+          "input",
+          "model"
+        ],
+        "matchedEdgeIds": [
+          "input-model",
+          "model-final"
+        ],
+        "nextNodeIds": [
+          "final"
+        ]
+      }
+    },
+    {
+      "id": "evt_3cc73799-e890-4d32-84a4-f92992a0818d",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.step.started",
+      "timestamp": "2026-12-22T17:39:32.670Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "final",
+        "kind": "output",
+        "superstep": 2,
+        "maxAttempts": 1
+      }
+    },
+    {
+      "id": "evt_eba4d4cc-d841-4627-9995-06a90cf30a9c",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.step.finished",
+      "timestamp": "2026-12-22T17:39:32.671Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "final",
+        "kind": "output",
+        "superstep": 2,
+        "attempt": 1
+      }
+    },
+    {
+      "id": "evt_6b6dd675-ccb2-445e-99b1-395dc44e7dc9",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.checkpointed",
+      "timestamp": "2026-12-22T17:39:32.672Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "checkpointId": "workflow_checkpoint_2a38a6a1-759a-4ddd-9c4d-0751c92f1aba",
+        "phase": "after_superstep",
+        "superstep": 2,
+        "completedNodeIds": [
+          "input",
+          "model",
+          "final"
+        ],
+        "scheduledNodeIds": [
+          "input",
+          "model",
+          "final"
+        ],
+        "matchedEdgeIds": [
+          "input-model",
+          "model-final"
+        ],
+        "nextNodeIds": []
+      }
+    },
+    {
+      "id": "evt_3b8fb445-b66d-4347-ba08-1fe7fe277aeb",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.checkpointed",
+      "timestamp": "2026-12-22T17:39:32.672Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "checkpointId": "workflow_checkpoint_24060152-a0ed-4154-b19d-fd3d1f6bf979",
+        "phase": "finished",
+        "superstep": 2,
+        "completedNodeIds": [
+          "input",
+          "model",
+          "final"
+        ],
+        "scheduledNodeIds": [
+          "input",
+          "model",
+          "final"
+        ],
+        "matchedEdgeIds": [
+          "input-model",
+          "model-final"
+        ],
+        "nextNodeIds": []
+      }
+    },
+    {
+      "id": "evt_a2fdd30b-4500-4415-81f4-5bf7621d9a1e",
+      "traceId": "trace_2c7b6918-b848-4a7b-a098-ce1541dab011",
+      "runId": "workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6",
+      "kind": "workflow.finished",
+      "timestamp": "2026-12-22T17:39:32.673Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "status": "succeeded",
+        "steps": 3
+      }
+    }
+  ],
+  "modelResponses": [
+    {
+      "content": "NIGHTOPS_OMEGA_LIVE_OK",
+      "usage": {
+        "inputTokens": 28,
+        "outputTokens": 10,
+        "totalTokens": 38
+      }
+    }
+  ],
+  "usage": {
+    "inputTokens": 28,
+    "outputTokens": 10,
+    "totalTokens": 38
+  },
+  "completed": true
+}

@@ -1,0 +1,22 @@
+
+> nightops@1.0.0 test:live
+> node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --config vitest.live.config.ts
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.live.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/e/Code/WeMakeDevs/NightOps[39m
+
+[90mstdout[2m | src/live-smoke.test.ts[2m > [22m[2mOmega live model invocation (explicit live suite only)[2m > [22m[2mcompletes an actual agent/model step and returns the expected response
+[22m[39m{"provider":"google","model":"gemini-3.1-flash-lite","runId":"workflow_run_2a89344b-58ea-4c4c-bec4-f7d1d511a0b6","usage":{"inputTokens":28,"outputTokens":10,"totalTokens":38},"evidenceDirectory":"/mnt/e/Code/WeMakeDevs/NightOps/artifacts/nops006a/live-configured"}
+
+ [32m✓[39m src/live-smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1980[2mms[22m[39m
+   [32m✓[39m Omega live model invocation (explicit live suite only) [2m(1)[22m
+     [33m[2m✓[22m[39m completes an actual agent/model step and returns the expected response[33m 1976[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 17:37:35
+[2m   Duration [22m 117.00s[2m (import 98%, tests 2%)[22m
+

@@ -1,0 +1,17 @@
+{
+  "workspace": "/mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repair-2026-12-22T16-15-03-153Z",
+  "baselineSha": "7503baf0e3619562aa427c8d4089cafe774955db",
+  "provider": null,
+  "model": null,
+  "verificationCommand": [
+    "/usr/bin/node",
+    "/mnt/e/Code/WeMakeDevs/NightOps/node_modules/vitest/vitest.mjs",
+    "run",
+    "--root",
+    "/mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repair-2026-12-22T16-15-03-153Z",
+    "--config",
+    "/mnt/e/Code/WeMakeDevs/NightOps/vitest.fixture.config.ts"
+  ],
+  "baselineTestHash": "878421ce1ab8050b5237cdebd51f08cee3476d3feba69ebc95f05fd3557b28d3",
+  "originalTestHash": "878421ce1ab8050b5237cdebd51f08cee3476d3feba69ebc95f05fd3557b28d3"
+}

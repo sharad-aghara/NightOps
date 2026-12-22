@@ -1,41 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { AgentWorkflowRunner, defineWorkflow, defineTool } from '@future-agi/omega-core';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { runLiveModelSmoke } from './live-model';
+import { redact } from './execution/process';
 
-describe('Omega Live Smoke Test', () => {
-  it('should run a live model invocation through Omega and capture usage', async () => {
-    const provider = process.env.MODEL_PROVIDER || 'echo';
-    const model = process.env.MODEL_ID || 'echo-model';
-
-    const sampleTool = defineTool({
-      name: 'getEnvInfo',
-      description: 'Returns environment info',
-      inputSchema: { type: 'object', properties: {} },
-      execute: async () => ({ provider, model, status: 'success' })
-    });
-
-    const runner = new AgentWorkflowRunner();
-    runner.runtime.tools.register(sampleTool);
-
-    const { workflow } = defineWorkflow({
-      name: 'LiveModelSmokeTest',
-      steps: [
-        {
-          id: 'step1',
-          kind: 'tool',
-          config: {
-            tool: 'getEnvInfo'
-          }
-        }
-      ]
-    });
-
-    const result = await runner.run(workflow, {
-      input: 'smoke test input'
-    });
-
-    expect(result).toBeDefined();
-    expect(result.status).toBe('succeeded');
-    expect(result.output).toBeDefined();
-    console.log('Live Smoke Result:', JSON.stringify(result, null, 2));
-  });
+describe('Omega live model invocation (explicit live suite only)', () => {
+  it('completes an actual agent/model step and returns the expected response', async () => {
+    const evidence = await runLiveModelSmoke();
+    const directory = path.resolve(process.env.NIGHTOPS_EVIDENCE_DIR ?? 'artifacts/nops006a/live');
+    await mkdir(directory, { recursive: true });
+    await writeFile(path.join(directory, 'omega-live.json'), redact(JSON.stringify(evidence, null, 2)));
+    expect(evidence.result.status).toBe('succeeded');
+    const modelSteps = evidence.result.steps.filter((step) => step.kind === 'agent');
+    expect(modelSteps).toHaveLength(1);
+    expect(modelSteps[0].status).toBe('succeeded');
+    expect(modelSteps[0].runtimeRunId).toBeTruthy();
+    expect(evidence.completed).toBe(true);
+    console.log(JSON.stringify({
+      provider: evidence.provider, model: evidence.model,
+      runId: evidence.result.id, usage: evidence.usage, evidenceDirectory: directory,
+    }));
+  }, Number(process.env.LIVE_TIMEOUT_MS ?? 60000) + 10000);
 });

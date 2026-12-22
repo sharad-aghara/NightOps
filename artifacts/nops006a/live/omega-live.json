@@ -1,0 +1,548 @@
+{
+  "provider": "google",
+  "model": "gemini-3.1-flash-lite",
+  "result": {
+    "id": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+    "workflowId": "nightops-genuine-live-model-smoke",
+    "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+    "status": "failed",
+    "startedAt": "2026-12-22T16:58:07.745Z",
+    "endedAt": "2026-12-22T16:58:07.820Z",
+    "supersteps": 2,
+    "output": {
+      "error": "No API key for google. Set GEMINI_API_KEY or GOOGLE_API_KEY and run again. See https://docs.futureagi.com/docs/omega/help/troubleshooting/models-and-keys#no-api-key."
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-22T16:58:07.748Z",
+        "endedAt": "2026-12-22T16:58:07.752Z",
+        "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+        "output": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+      },
+      {
+        "nodeId": "model",
+        "kind": "agent",
+        "status": "failed",
+        "superstep": 1,
+        "startedAt": "2026-12-22T16:58:07.757Z",
+        "endedAt": "2026-12-22T16:58:07.819Z",
+        "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+        "error": "No API key for google. Set GEMINI_API_KEY or GOOGLE_API_KEY and run again. See https://docs.futureagi.com/docs/omega/help/troubleshooting/models-and-keys#no-api-key."
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "workflow_checkpoint_1368ac16-d155-438f-9f8b-48e65775af32",
+        "phase": "after_superstep",
+        "superstep": 0,
+        "createdAt": "2026-12-22T16:58:07.756Z",
+        "completedNodeIds": [
+          "input"
+        ],
+        "scheduledNodeIds": [
+          "input"
+        ],
+        "matchedEdgeIds": [
+          "input-model"
+        ],
+        "nextNodeIds": [
+          "model"
+        ],
+        "state": {
+          "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "nodes": {
+            "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+          },
+          "steps": [
+            {
+              "nodeId": "input",
+              "kind": "input",
+              "status": "succeeded",
+              "superstep": 0,
+              "startedAt": "2026-12-22T16:58:07.748Z",
+              "endedAt": "2026-12-22T16:58:07.752Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+            }
+          ]
+        },
+        "graphFingerprint": "4098c57d0f173271bc6749affc8dc186d6c7d769838cac251330a017ec8be87b"
+      },
+      {
+        "id": "workflow_checkpoint_d9236a01-522e-4c8d-bdca-9a09d032b0f7",
+        "phase": "failed",
+        "superstep": 1,
+        "createdAt": "2026-12-22T16:58:07.819Z",
+        "completedNodeIds": [
+          "input"
+        ],
+        "scheduledNodeIds": [
+          "input",
+          "model"
+        ],
+        "matchedEdgeIds": [
+          "input-model"
+        ],
+        "nextNodeIds": [],
+        "state": {
+          "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "nodes": {
+            "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+          },
+          "steps": [
+            {
+              "nodeId": "input",
+              "kind": "input",
+              "status": "succeeded",
+              "superstep": 0,
+              "startedAt": "2026-12-22T16:58:07.748Z",
+              "endedAt": "2026-12-22T16:58:07.752Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "output": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK"
+            },
+            {
+              "nodeId": "model",
+              "kind": "agent",
+              "status": "failed",
+              "superstep": 1,
+              "startedAt": "2026-12-22T16:58:07.757Z",
+              "endedAt": "2026-12-22T16:58:07.819Z",
+              "input": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+              "error": "No API key for google. Set GEMINI_API_KEY or GOOGLE_API_KEY and run again. See https://docs.futureagi.com/docs/omega/help/troubleshooting/models-and-keys#no-api-key."
+            }
+          ]
+        },
+        "graphFingerprint": "4098c57d0f173271bc6749affc8dc186d6c7d769838cac251330a017ec8be87b"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "id": "evt_4089bcef-e104-4c1c-86af-81cb3d165e67",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "workflow.started",
+      "timestamp": "2026-12-22T16:58:07.747Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "entryNodeIds": [
+          "input"
+        ]
+      }
+    },
+    {
+      "id": "evt_22c06ca8-f94f-4b0d-b835-6111a2f50488",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "workflow.step.started",
+      "timestamp": "2026-12-22T16:58:07.749Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "input",
+        "kind": "input",
+        "superstep": 0,
+        "maxAttempts": 1
+      }
+    },
+    {
+      "id": "evt_57f67fac-687a-4225-9b1f-ec1e484c9867",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "workflow.step.finished",
+      "timestamp": "2026-12-22T16:58:07.752Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "input",
+        "kind": "input",
+        "superstep": 0,
+        "attempt": 1
+      }
+    },
+    {
+      "id": "evt_9a7ca7e0-5626-46df-8b5e-be42ae845870",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "agent.context_lease.created",
+      "timestamp": "2026-12-22T16:58:07.755Z",
+      "data": {
+        "contextLease": {
+          "id": "lease_e111bd88-ca4a-4fbf-b7d6-cc073c6fae1a",
+          "issuer": {
+            "id": "workflow:input",
+            "kind": "human",
+            "name": "Input"
+          },
+          "holder": {
+            "id": "agent:live-smoke",
+            "kind": "agent",
+            "agentId": "live-smoke",
+            "name": "Live smoke"
+          },
+          "refs": [
+            {
+              "kind": "trace",
+              "id": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+              "metadata": {
+                "workflowRunId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+                "edgeId": "input-model",
+                "sourceNodeId": "input",
+                "targetNodeId": "model"
+              }
+            }
+          ],
+          "permissions": [
+            "read",
+            "cite"
+          ],
+          "scope": "workflow:nightops-genuine-live-model-smoke",
+          "createdAt": "2026-12-22T16:58:07.755Z",
+          "metadata": {
+            "workflowId": "nightops-genuine-live-model-smoke",
+            "workflowRunId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+            "edgeId": "input-model",
+            "sourceNodeId": "input",
+            "targetNodeId": "model",
+            "sourceKind": "input",
+            "targetKind": "agent"
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_9e51890f-b338-4dce-8a3f-389980c8546e",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "agent.message.sent",
+      "timestamp": "2026-12-22T16:58:07.755Z",
+      "data": {
+        "message": {
+          "id": "msg_865414e5-4ad6-49f0-ac6f-5c619f37aa1d",
+          "conversationId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+          "from": {
+            "id": "workflow:input",
+            "kind": "human",
+            "name": "Input"
+          },
+          "to": {
+            "id": "agent:live-smoke",
+            "kind": "agent",
+            "agentId": "live-smoke",
+            "name": "Live smoke"
+          },
+          "intent": "delegation",
+          "content": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "contentSummary": "Reply with exactly NIGHTOPS_OMEGA_LIVE_OK",
+          "contextRefs": [
+            "lease_e111bd88-ca4a-4fbf-b7d6-cc073c6fae1a"
+          ],
+          "traceRefs": [
+            "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634"
+          ],
+          "timestamp": "2026-12-22T16:58:07.755Z",
+          "metadata": {
+            "workflowId": "nightops-genuine-live-model-smoke",
+            "workflowRunId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+            "edgeId": "input-model",
+            "sourceNodeId": "input",
+            "targetNodeId": "model",
+            "sourceKind": "input",
+            "targetKind": "agent",
+            "contextLeaseId": "lease_e111bd88-ca4a-4fbf-b7d6-cc073c6fae1a"
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_119c9ab3-a021-4090-89db-5a3d2193fe61",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "agent.task.delegated",
+      "timestamp": "2026-12-22T16:58:07.756Z",
+      "data": {
+        "task": {
+          "id": "task_9acf4c32-dd20-43cb-a603-b31e203ed45a",
+          "from": {
+            "id": "workflow:input",
+            "kind": "human",
+            "name": "Input"
+          },
+          "to": {
+            "id": "agent:live-smoke",
+            "kind": "agent",
+            "agentId": "live-smoke",
+            "name": "Live smoke"
+          },
+          "objective": "Execute workflow node 'model' in 'NightOps genuine live model smoke'.",
+          "status": "accepted",
+          "expectedEvidence": [
+            "runtimeRunId",
+            "runtimeTraceId",
+            "workflow.step.finished"
+          ],
+          "contextLeaseIds": [
+            "lease_e111bd88-ca4a-4fbf-b7d6-cc073c6fae1a"
+          ],
+          "createdAt": "2026-12-22T16:58:07.755Z",
+          "updatedAt": "2026-12-22T16:58:07.755Z",
+          "metadata": {
+            "workflowId": "nightops-genuine-live-model-smoke",
+            "workflowRunId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+            "edgeId": "input-model",
+            "targetNodeId": "model",
+            "contextLeaseId": "lease_e111bd88-ca4a-4fbf-b7d6-cc073c6fae1a"
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_a3d5e1c7-e816-40c4-ba29-c2ebcb8323da",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "workflow.checkpointed",
+      "timestamp": "2026-12-22T16:58:07.756Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "checkpointId": "workflow_checkpoint_1368ac16-d155-438f-9f8b-48e65775af32",
+        "phase": "after_superstep",
+        "superstep": 0,
+        "completedNodeIds": [
+          "input"
+        ],
+        "scheduledNodeIds": [
+          "input"
+        ],
+        "matchedEdgeIds": [
+          "input-model"
+        ],
+        "nextNodeIds": [
+          "model"
+        ]
+      }
+    },
+    {
+      "id": "evt_b41c6624-eb77-4731-a5bf-a3f1aeb134b7",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "workflow.step.started",
+      "timestamp": "2026-12-22T16:58:07.757Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "model",
+        "kind": "agent",
+        "superstep": 1,
+        "maxAttempts": 1
+      }
+    },
+    {
+      "id": "evt_97fd5d26-a81b-480f-80ff-e0dd0e0b381f",
+      "traceId": "trace_6e7676a8-5cb9-474d-a174-5fc518c18eef",
+      "runId": "run_34c17ce0-f3f5-4f73-b60f-268194a7fcbe",
+      "kind": "run.started",
+      "timestamp": "2026-12-22T16:58:07.782Z",
+      "data": {
+        "agentId": "live-smoke",
+        "agentName": "Live smoke",
+        "sessionId": "session_2154f413-bec5-4837-97d0-87c7aefd4169"
+      }
+    },
+    {
+      "id": "evt_d91d7b48-2e11-4470-a3f0-9c122d71fc95",
+      "traceId": "trace_6e7676a8-5cb9-474d-a174-5fc518c18eef",
+      "runId": "run_34c17ce0-f3f5-4f73-b60f-268194a7fcbe",
+      "kind": "agent.contract.evaluated",
+      "timestamp": "2026-12-22T16:58:07.784Z",
+      "data": {
+        "contract": {
+          "id": "contract_7b1566d2b7f1",
+          "agentId": "live-smoke",
+          "agentName": "Live smoke",
+          "fingerprint": "7b1566d2b7f1f80ef164dda03900693acc67e2286125a20eef99a11d7f56f1d2",
+          "status": "degraded",
+          "generatedAt": "2026-12-22T16:58:07.783Z",
+          "model": {
+            "id": "google:gemini-3.1-flash-lite",
+            "status": "resolved",
+            "supportedModalities": [
+              "text",
+              "image",
+              "file"
+            ]
+          },
+          "modalities": [
+            "text"
+          ],
+          "tools": [],
+          "skills": [],
+          "handoffs": [],
+          "memory": {
+            "enabled": false,
+            "scopes": [],
+            "kinds": [],
+            "sharedBlockIds": [],
+            "writesUserMessages": false,
+            "writesAssistantMessages": false
+          },
+          "learning": {
+            "mode": "candidate",
+            "scopes": [
+              "agent"
+            ],
+            "reviewRequiredFor": [
+              "safety",
+              "procedure"
+            ]
+          },
+          "sandbox": {
+            "mode": "unspecified"
+          },
+          "permissions": {
+            "maxRisk": "none",
+            "approvalRequiredTools": [],
+            "permissionRequirements": [],
+            "authRequirements": [],
+            "evidenceRequiredTools": [],
+            "dataClasses": []
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "sandbox.unspecified",
+              "path": "$.sandbox",
+              "message": "Agent has no sandbox policy; portable runtimes should declare isolation explicitly."
+            },
+            {
+              "severity": "warning",
+              "code": "tools.empty",
+              "path": "$.tools",
+              "message": "Agent declares no tools; serious agents should expose governed capabilities even if narrow."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "evt_8c4cc669-2825-4a82-b18a-6ecede432ed3",
+      "traceId": "trace_6e7676a8-5cb9-474d-a174-5fc518c18eef",
+      "runId": "run_34c17ce0-f3f5-4f73-b60f-268194a7fcbe",
+      "kind": "run.checkpointed",
+      "timestamp": "2026-12-22T16:58:07.789Z",
+      "data": {
+        "checkpointKind": "context_version",
+        "contextVersion": {
+          "id": "ctxrec_8cf83fff26f62f14af16",
+          "contextVersionId": "ctxv_ddadd1c9",
+          "fingerprint": "8cf83fff26f62f14af16f8d0dc598dc759c67f646f2fb91f43288db8f3a8b473",
+          "source": "runtime",
+          "capturedAt": "2026-12-22T16:58:07.788Z",
+          "agentId": "live-smoke",
+          "agentName": "Live smoke",
+          "runId": "run_34c17ce0-f3f5-4f73-b60f-268194a7fcbe",
+          "traceId": "trace_6e7676a8-5cb9-474d-a174-5fc518c18eef",
+          "sessionId": "session_2154f413-bec5-4837-97d0-87c7aefd4169",
+          "totalEstimatedTokens": 0,
+          "tokenBudget": "unbounded",
+          "omitted": 0,
+          "refs": 0,
+          "blocks": 0,
+          "entries": 0,
+          "rendered": false
+        }
+      }
+    },
+    {
+      "id": "evt_fd35b0c8-9f91-4938-b777-53a544a0c740",
+      "traceId": "trace_6e7676a8-5cb9-474d-a174-5fc518c18eef",
+      "runId": "run_34c17ce0-f3f5-4f73-b60f-268194a7fcbe",
+      "kind": "model.requested",
+      "timestamp": "2026-12-22T16:58:07.797Z",
+      "data": {
+        "serverAddress": "generativelanguage.googleapis.com",
+        "serverPort": 443,
+        "model": "google:gemini-3.1-flash-lite",
+        "providerId": "google:gemini-3.1-flash-lite",
+        "requestModel": "gemini-3.1-flash-lite",
+        "turn": 0,
+        "messageCount": 2,
+        "toolCount": 0,
+        "approximateRequestCharacters": 208,
+        "requestShapeCapped": false,
+        "maxOutputTokens": 1024,
+        "editedBy": [
+          "live-evidence"
+        ],
+        "requiredModalities": [
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "evt_3e6d8e1c-add8-43ff-b7fa-e392b93fbd67",
+      "traceId": "trace_6e7676a8-5cb9-474d-a174-5fc518c18eef",
+      "runId": "run_34c17ce0-f3f5-4f73-b60f-268194a7fcbe",
+      "kind": "run.failed",
+      "timestamp": "2026-12-22T16:58:07.815Z",
+      "data": {
+        "error": "runtime execution failed",
+        "errorClass": "Error"
+      }
+    },
+    {
+      "id": "evt_5364f2b4-56e3-42d9-a456-197ccc90a199",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "workflow.step.failed",
+      "timestamp": "2026-12-22T16:58:07.819Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "nodeId": "model",
+        "kind": "agent",
+        "superstep": 1,
+        "attempt": 1,
+        "maxAttempts": 1,
+        "error": "No API key for google. Set GEMINI_API_KEY or GOOGLE_API_KEY and run again. See https://docs.futureagi.com/docs/omega/help/troubleshooting/models-and-keys#no-api-key."
+      }
+    },
+    {
+      "id": "evt_27e34945-8748-4730-a1f2-531174af775e",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "workflow.checkpointed",
+      "timestamp": "2026-12-22T16:58:07.819Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "checkpointId": "workflow_checkpoint_d9236a01-522e-4c8d-bdca-9a09d032b0f7",
+        "phase": "failed",
+        "superstep": 1,
+        "completedNodeIds": [
+          "input"
+        ],
+        "scheduledNodeIds": [
+          "input",
+          "model"
+        ],
+        "matchedEdgeIds": [
+          "input-model"
+        ],
+        "nextNodeIds": []
+      }
+    },
+    {
+      "id": "evt_53afa5cf-9325-41ff-ac63-91419fc96ff3",
+      "traceId": "trace_59a9de14-cd55-4f34-b8b7-864a7ba8b634",
+      "runId": "workflow_run_579b0cc2-34fe-4402-837d-08dac64ebcbe",
+      "kind": "workflow.failed",
+      "timestamp": "2026-12-22T16:58:07.823Z",
+      "data": {
+        "workflowId": "nightops-genuine-live-model-smoke",
+        "error": "No API key for google. Set GEMINI_API_KEY or GOOGLE_API_KEY and run again. See https://docs.futureagi.com/docs/omega/help/troubleshooting/models-and-keys#no-api-key."
+      }
+    }
+  ],
+  "modelResponses": [],
+  "usage": null,
+  "completed": false
+}

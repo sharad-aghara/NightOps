@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/node",
+    "/mnt/e/Code/WeMakeDevs/NightOps/node_modules/vitest/vitest.mjs",
+    "run",
+    "--root",
+    "/mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repair-2026-12-22T16-15-03-153Z",
+    "--config",
+    "/mnt/e/Code/WeMakeDevs/NightOps/vitest.fixture.config.ts"
+  ],
+  "exitStatus": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90m/mnt/e/Code/WeMakeDevs/NightOps/.nightops-runs/repair-2026-12-22T16-15-03-153Z\u001b[39m\n\n \u001b[32m✓\u001b[39m src/fixtures/defective.test.js \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 5\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:11:35\n\u001b[2m   Duration \u001b[22m 1.85s\u001b[2m (import 57%, worker 22%, transform 20%, tests 1%)\u001b[22m\n\n",
+  "stderr": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (../../vitest.fixture.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+}

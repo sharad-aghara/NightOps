@@ -1,0 +1,39 @@
+
+> nightops@1.0.0 test:live
+> node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --config vitest.live.config.ts
+
+.env not found. Continuing without it.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.live.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/e/Code/WeMakeDevs/NightOps[39m
+
+ [31m❯[39m src/live-smoke.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 130[2mms[22m[39m
+   [31m❯[39m Omega live model invocation (explicit live suite only) [2m(1)[22m
+[31m     [31m×[31m completes an actual agent/model step and returns the expected response[39m[32m 125[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/live-smoke.test.ts[2m > [22mOmega live model invocation (explicit live suite only)[2m > [22mcompletes an actual agent/model step and returns the expected response
+[31m[1mAssertionError[22m: expected 'failed' to be 'succeeded' // Object.is equality[39m
+
+Expected: [32m"[7msucceed[27med"[39m
+Received: [31m"[7mfail[27med"[39m
+
+[36m [2m❯[22m src/live-smoke.test.ts:[2m13:36[22m[39m
+    [90m 11|[39m     [35mawait[39m [34mmkdir[39m(directory[33m,[39m { recursive[33m:[39m [35mtrue[39m })[33m;[39m
+    [90m 12|[39m     await writeFile(path.join(directory, 'omega-live.json'), redact(JS…
+    [90m 13|[39m     [34mexpect[39m(evidence[33m.[39mresult[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'succeeded'[39m)[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m 14|[39m     const modelSteps = evidence.result.steps.filter((step) => step.kin…
+    [90m 15|[39m     [34mexpect[39m(modelSteps)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 16:44:03
+[2m   Duration [22m 135.78s[2m (import 100%)[22m
+

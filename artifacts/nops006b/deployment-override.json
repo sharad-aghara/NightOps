@@ -1,0 +1,19 @@
+{
+  "services": {
+    "order-service": {
+      "image": "nightops-order-service:61f7a9c9462b1f44865c461d921536be8c3b9bae",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/bin/bash",
+          "-ec",
+          "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /actuator/health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3; read -r protocol status rest <&3; test \"$status\" = 200"
+        ],
+        "interval": "5s",
+        "timeout": "3s",
+        "start_period": "20s",
+        "retries": 6
+      }
+    }
+  }
+}

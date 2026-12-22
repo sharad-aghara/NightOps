@@ -1,0 +1,129 @@
+
+> nightops@1.0.0 test
+> vitest run --config vitest.config.ts
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/e/Code/WeMakeDevs/NightOps[39m
+
+[90mstdout[2m | src/agents/detective.test.ts[2m > [22m[2mDetective Agent Test[2m > [22m[2mshould successfully investigate an incident record
+[22m[39m[DetectiveAgent] Reading incident record from /mnt/e/Code/WeMakeDevs/NightOps/test-incident.json...
+
+[90mstdout[2m | src/laboratory/laboratory.test.ts[2m > [22m[2mReproduction Laboratory Test[2m > [22m[2mshould run baseline and capture measurements
+[22m[39m[ReproductionLaboratory] Setting up isolated workspace at ./test-repair-workspace...
+
+[90mstdout[2m | src/laboratory/laboratory.test.ts[2m > [22m[2mReproduction Laboratory Test[2m > [22m[2mshould run baseline and capture measurements
+[22m[39m[ReproductionLaboratory] Running baseline load generation against http://localhost:8080/api/orders...
+Starting load generator against http://localhost:8080/api/orders for 1000ms with concurrency 2...
+
+[90mstdout[2m | src/nops004.test.ts[2m > [22m[2mNOPS-004 End-to-End Autonomous Incident Remediation[2m > [22m[2mshould execute full autonomous incident lifecycle successfully
+[22m[39m[DetectiveAgent] Reading incident record from /mnt/e/Code/WeMakeDevs/NightOps/e2e-incident.json...
+
+[90mstderr[2m | src/agents/detective.test.ts[2m > [22m[2mDetective Agent Test[2m > [22m[2mshould successfully investigate an incident record
+[22m[39m[DetectiveAgent] Failed to query Prometheus metrics during investigation: Error: connect ECONNREFUSED 127.0.0.1:9090
+[90m    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)[39m {
+  errno: [33m-111[39m,
+  code: [32m'ECONNREFUSED'[39m,
+  syscall: [32m'connect'[39m,
+  address: [32m'127.0.0.1'[39m,
+  port: [33m9090[39m
+}
+
+ [32m✓[39m src/agents/detective.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 477[2mms[22m[39m
+   [32m✓[39m Detective Agent Test [2m(1)[22m
+     [33m[2m✓[22m[39m should successfully investigate an incident record[33m 472[2mms[22m[39m
+[90mstderr[2m | src/nops004.test.ts[2m > [22m[2mNOPS-004 End-to-End Autonomous Incident Remediation[2m > [22m[2mshould execute full autonomous incident lifecycle successfully
+[22m[39m[DetectiveAgent] Failed to query Prometheus metrics during investigation: Error: connect ECONNREFUSED 127.0.0.1:9090
+[90m    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)[39m {
+  errno: [33m-111[39m,
+  code: [32m'ECONNREFUSED'[39m,
+  syscall: [32m'connect'[39m,
+  address: [32m'127.0.0.1'[39m,
+  port: [33m9090[39m
+}
+
+[90mstdout[2m | src/nops004.test.ts[2m > [22m[2mNOPS-004 End-to-End Autonomous Incident Remediation[2m > [22m[2mshould execute full autonomous incident lifecycle successfully
+[22m[39m[ReproductionLaboratory] Setting up isolated workspace at ./e2e-repair-workspace...
+
+[90mstdout[2m | src/nops005.test.ts[2m > [22m[2mNOPS-005 GitHub, SonarQube & Workflow Integration[2m > [22m[2mshould create PR idempotently and pass quality gate
+[22m[39m[GitHubAdapter] Processing PR for incident inc-999...
+[GitHubAdapter] Created draft PR #8975 at https://github.com/WeMakeDevs/NightOps/pull/8975
+
+[90mstdout[2m | src/nops005.test.ts[2m > [22m[2mNOPS-005 GitHub, SonarQube & Workflow Integration[2m > [22m[2mshould create PR idempotently and pass quality gate
+[22m[39m[GitHubAdapter] Processing PR for incident inc-999...
+[GitHubAdapter] Existing PR found for incident inc-999
+
+[90mstdout[2m | src/nops005.test.ts[2m > [22m[2mNOPS-005 GitHub, SonarQube & Workflow Integration[2m > [22m[2mshould evaluate SonarQube quality gate successfully
+[22m[39m[SonarQubeAdapter] Checking quality gate for project sharad-aghara-NightOps at commit abc1234...
+
+[90mstdout[2m | src/nops004.test.ts[2m > [22m[2mNOPS-004 End-to-End Autonomous Incident Remediation[2m > [22m[2mshould execute full autonomous incident lifecycle successfully
+[22m[39m[ReproductionLaboratory] Running baseline load generation against http://localhost:8080/api/orders...
+Starting load generator against http://localhost:8080/api/orders for 1000ms with concurrency 2...
+
+[90mstdout[2m | src/nops005.test.ts[2m > [22m[2mNOPS-005 GitHub, SonarQube & Workflow Integration[2m > [22m[2mshould execute NOPS005 workflow engine end-to-end
+[22m[39m[NOPS005WorkflowEngine] Starting workflow for incident inc-e2e-005
+[GitHubAdapter] Processing PR for incident inc-e2e-005...
+[GitHubAdapter] Created draft PR #2422 at https://github.com/WeMakeDevs/NightOps/pull/2422
+
+[90mstdout[2m | src/nops005.test.ts[2m > [22m[2mNOPS-005 GitHub, SonarQube & Workflow Integration[2m > [22m[2mshould execute NOPS005 workflow engine end-to-end
+[22m[39m[SonarQubeAdapter] Checking quality gate for project sharad-aghara-NightOps at commit 61f7a9c9462b1f44865c461d921536be8c3b9bae...
+
+ [32m✓[39m src/nops005.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 425[2mms[22m[39m
+ [32m✓[39m src/laboratory/laboratory.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1120[2mms[22m[39m
+   [32m✓[39m Reproduction Laboratory Test [2m(1)[22m
+     [33m[2m✓[22m[39m should run baseline and capture measurements[33m 1116[2mms[22m[39m
+[90mstdout[2m | src/nops004.test.ts[2m > [22m[2mNOPS-004 End-to-End Autonomous Incident Remediation[2m > [22m[2mshould execute full autonomous incident lifecycle successfully
+[22m[39m[DurableWorkflowEngine] Resuming or starting workflow e2e-run-001 at stage DETECT
+[DurableWorkflowEngine] Checkpointed state at stage DETECT (COMPLETED) to ./e2e-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage INVESTIGATE (COMPLETED) to ./e2e-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage REPRODUCE (COMPLETED) to ./e2e-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage REPAIR (COMPLETED) to ./e2e-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage VERIFY (COMPLETED) to ./e2e-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage REPORT (COMPLETED) to ./e2e-checkpoint.json
+
+[90mstdout[2m | src/nops004.test.ts[2m > [22m[2mNOPS-004 End-to-End Autonomous Incident Remediation[2m > [22m[2mshould execute full autonomous incident lifecycle successfully
+[22m[39m[AuditorAgent] Auditing repair in /mnt/e/Code/WeMakeDevs/NightOps/e2e-repair-workspace against baseline baseline-report.json...
+
+[90mstdout[2m | src/nops004.test.ts[2m > [22m[2mNOPS-004 End-to-End Autonomous Incident Remediation[2m > [22m[2mshould execute full autonomous incident lifecycle successfully
+[22m[39m[ProofOfFixGenerator] Reports generated at proof-of-fix.json and proof-of-fix.md
+
+ [32m✓[39m src/nops004.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1781[2mms[22m[39m
+   [32m✓[39m NOPS-004 End-to-End Autonomous Incident Remediation [2m(1)[22m
+     [33m[2m✓[22m[39m should execute full autonomous incident lifecycle successfully[33m 1776[2mms[22m[39m
+[90mstdout[2m | src/workflows/durable-engine.test.ts[2m > [22m[2mDurable Workflow Engine Test[2m > [22m[2mshould execute and checkpoint workflow stages with crash recovery
+[22m[39m[DurableWorkflowEngine] Resuming or starting workflow run-nops-004 at stage DETECT
+[DurableWorkflowEngine] Checkpointed state at stage DETECT (COMPLETED) to ./test-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage INVESTIGATE (COMPLETED) to ./test-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage REPRODUCE (COMPLETED) to ./test-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage REPAIR (COMPLETED) to ./test-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage VERIFY (COMPLETED) to ./test-checkpoint.json
+[DurableWorkflowEngine] Checkpointed state at stage REPORT (COMPLETED) to ./test-checkpoint.json
+
+[90mstdout[2m | src/workflows/durable-engine.test.ts[2m > [22m[2mDurable Workflow Engine Test[2m > [22m[2mshould execute and checkpoint workflow stages with crash recovery
+[22m[39m[DurableWorkflowEngine] Resuming or starting workflow run-nops-004 at stage REPORT
+[DurableWorkflowEngine] Checkpointed state at stage REPORT (COMPLETED) to ./test-checkpoint.json
+
+ [32m✓[39m src/workflows/durable-engine.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 173[2mms[22m[39m
+[90mstdout[2m | src/reporting/proof-of-fix.test.ts[2m > [22m[2mProof of Fix Generator Test[2m > [22m[2mshould generate JSON and Markdown reports
+[22m[39m[ProofOfFixGenerator] Reports generated at proof-of-fix.json and proof-of-fix.md
+
+ [32m✓[39m src/reporting/proof-of-fix.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 49[2mms[22m[39m
+[90mstdout[2m | src/agents/auditor.test.ts[2m > [22m[2mAuditor Agent Test[2m > [22m[2mshould successfully audit repair workspace
+[22m[39m[AuditorAgent] Auditing repair in . against baseline baseline-report.json...
+
+ [32m✓[39m src/agents/auditor.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/fixtures/defective.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/execution/process.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 318[2mms[22m[39m
+ [32m✓[39m src/execution/workspace.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 652[2mms[22m[39m
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m src/workflows/nops006.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 137[2mms[22m[39m
+ [32m✓[39m src/nops003.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/adapters/tirion.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m43 passed[39m[22m[90m (43)[39m
+[2m   Start at [22m 18:00:56
+[2m   Duration [22m 61.00s[2m (import 97%, tests 2%, transform 1%)[22m
+

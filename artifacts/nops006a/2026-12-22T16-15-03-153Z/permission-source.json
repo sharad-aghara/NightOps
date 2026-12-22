@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "command": "permissions.check",
+  "data": {
+    "operation": "edit",
+    "tool_name": null,
+    "capability": "edit",
+    "normalized_target": "path:src/fixtures/defective.js",
+    "risk": "medium",
+    "structural_safety_floors": [],
+    "matching_rules": [
+      {
+        "rule": {
+          "capability": "edit",
+          "target": "src/fixtures/defective.js",
+          "action": "Allow",
+          "source": "shared",
+          "reason": "matched Shared allow rule `Edit(src/fixtures/defective.js)`"
+        },
+        "resolved_action": "Allow",
+        "override_reason": null,
+        "precedence": 0,
+        "winner": true
+      }
+    ],
+    "access": "manual",
+    "decision": "Allow",
+    "reason": "matched Shared allow rule `Edit(src/fixtures/defective.js)`",
+    "excluded_overlays": [
+      "session_mode",
+      "approval_reviewer",
+      "auto_learning",
+      "result_time_sandbox_grants",
+      "session_rules"
+    ],
+    "matched_rule": {
+      "capability": "edit",
+      "target": "src/fixtures/defective.js",
+      "action": "Allow",
+      "source": "shared",
+      "reason": "matched Shared allow rule `Edit(src/fixtures/defective.js)`"
+    },
+    "selected_sandbox_tier": null,
+    "never_matched_rules": {
+      "window": {
+        "sessions": 2,
+        "recorded_calls": 0,
+        "redacted_calls": 0
+      },
+      "entries": [
+        {
+          "rule": "NetCommand(npx vitest *)",
+          "action": "allow",
+          "tier": "local"
+        },
+        {
+          "rule": "Net(localhost)",
+          "action": "allow",
+          "tier": "local"
+        },
+        {
+          "rule": "Bash(tirion providers list *)",
+          "action": "allow",
+          "tier": "local"
+        },
+        {
+          "rule": "Bash(tirion config show *)",
+          "action": "allow",
+          "tier": "local"
+        },
+        {
+          "rule": "Bash(tirion config schema *)",
+          "action": "allow",
+          "tier": "local"
+        },
+        {
+          "rule": "Bash(*)",
+          "action": "deny",
+          "tier": "shared"
+        },
+        {
+          "rule": "Read(src/**)",
+          "action": "allow",
+          "tier": "shared"
+        },
+        {
+          "rule": "Search(src/**)",
+          "action": "allow",
+          "tier": "shared"
+        },
+        {
+          "rule": "Edit(src/fixtures/defective.js)",
+          "action": "allow",
+          "tier": "shared"
+        }
+      ]
+    }
+  }
+}
