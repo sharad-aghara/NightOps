@@ -1,0 +1,12 @@
+{
+  "commitSha": "initial-commit",
+  "baselineMetrics": {
+    "requestCount": 128,
+    "errorCount": 0,
+    "errorRate": 0,
+    "p50": 14,
+    "p95": 26,
+    "durationMs": 1002
+  },
+  "timestamp": "2026-12-22T03:56:54.881Z"
+}
