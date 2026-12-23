@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 
 export interface AuditResult {
     buildSuccess: boolean;
@@ -26,7 +26,12 @@ export class AuditorAgent {
             // Run build or tests in candidate workspace if applicable
             // For demo/order-service, check if maven build works
             if (fs.existsSync(path.join(candidateWorkspace, 'pom.xml'))) {
-                execSync('mvn test', { cwd: candidateWorkspace, stdio: 'inherit' });
+                execFileSync('/usr/bin/mvn', ['test'], {
+                    cwd: candidateWorkspace,
+                    stdio: 'inherit',
+                    env: { ...process.env, PATH: '/usr/bin:/bin' },
+                    shell: false,
+                });
             }
         } catch {
             testsPassed = false;

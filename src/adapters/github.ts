@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 
 export interface GitHubPROptions {
     incidentId: string;
@@ -55,7 +55,11 @@ export class GitHubAdapter {
 
         let commitSha = 'HEAD-SHA';
         try {
-            commitSha = execSync('git rev-parse HEAD', { encoding: 'utf-8' }).trim();
+            commitSha = execFileSync('/usr/bin/git', ['rev-parse', 'HEAD'], {
+                encoding: 'utf-8',
+                env: { ...process.env, PATH: '/usr/bin:/bin' },
+                shell: false,
+            }).trim();
         } catch {
             commitSha = 'mock-commit-sha';
         }
