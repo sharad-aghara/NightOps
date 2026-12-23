@@ -15,5 +15,8 @@ async function main() {
 }
 
 if (require.main === module) {
-    main();
+    main().catch((error: unknown) => {
+        console.error('Unexpected execution error:', error);
+        process.exitCode = 1;
+    });
 }
