@@ -1,12 +1,13 @@
 # NightOps
 
-> **Latest execution status:** a genuine live cart repair and SIGKILL/resume
-> qualification passed. The six-hour-one-minute regression-monitor shift started
-> December 23 at 03:08:33 IST and is expected to finish at 09:09:33 IST.
-> It is **in progress, not yet qualified**. See
-> [the execution handover](docs/unattended-qualification.md) for PID, monitoring,
-> actual evidence boundaries and separate recording commands. Earlier unverified
-> labels below describe the recovery checkpoint, not this newer live result.
+> **Latest execution status:** genuine live cart repair and SIGKILL/resume
+> qualification passed. The regression-monitor shift completed December 23,
+> **03:08:33–09:09:33 IST**: **361 passing checks over 6 hours 1 minute**,
+> with zero failures or skipped slots. Live AI repair was verified separately before
+> this monitoring window; no new model work during the six-hour window is claimed.
+> See [the final checklist](docs/final-submission-checklist.md) and
+> [execution handover](docs/unattended-qualification.md). SonarQube gate verification
+> and final submission remain open; earlier unverified labels describe recovery history.
 
 **An autonomous repository regression monitor with evidence-backed repair.**
 NightOps' hackathon scope is to monitor a repository's regression checks, investigate

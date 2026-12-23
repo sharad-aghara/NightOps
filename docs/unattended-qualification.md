@@ -1,6 +1,18 @@
 # Unattended qualification handover
 
-## Running shift — not yet a completed six-hour qualification
+## Final result
+
+The original shift finished at **2026-12-23T03:39:33.496Z** (09:09:33 IST),
+without a restart. Its morning report records **21,660,048 ms** elapsed,
+**361 passing checks**, zero failed checks, zero skipped slots and no incidents.
+`artifacts/qualification/six-hour-review.json` records independent verification of
+every check, schedule continuity, unchanged protected tests and the final secret scan.
+The complete reviewed run is published as `artifacts/qualification/six-hour-evidence.tar.gz`;
+its hash manifest accompanies the archive. No new AI work in that window is claimed:
+it monitored the sample repaired in the separate live qualification.
+SonarQube gate and final publication/submission status must still be verified.
+
+## Original startup handover (historical)
 
 - PID and detached session ID: **64355** (stdin closed; stdout/stderr redirected to files).
 - Authoritative shift start: **2026-12-22T21:38:33.448Z**, December 23 **03:08:33 IST**.

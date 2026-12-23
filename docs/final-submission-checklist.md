@@ -29,18 +29,17 @@ The original NOPS-006A execution evidence remains untouched.
 
 ## Mandatory operational requirements — still open
 
-- [ ] **Six-hour elapsed execution:** PID **64355** started its authoritative shift at
-  `2026-12-22T21:38:33.448Z` (December 23, **03:08:33 IST**), with deadline
-  `2026-12-23T03:39:33.448Z` (**09:09:33 IST**). The latest inspected evidence showed
-  it still running, six real passing checks and no final morning report. No restart
-  was performed. A scheduled deadline is not elapsed-run proof.
-- [ ] After completion, review `artifacts/qualification/six-hour/morning-report.md`,
-  `morning-report.json`, `shift-state.json` and **every** record in `checks.jsonl`.
-  Require at least 21,600,000 ms actual elapsed time, chronological actual subprocess
-  checks and truthful incident/failure disposition. Investigate gaps rather than
-  inventing checks or altering timestamps. Preserve stdout/stderr and the startup record.
-- [ ] Scan and publish the **completed** six-hour evidence separately. Mutable logs,
-  lock files and unfinished state are not part of the current completed-evidence package.
+- [x] **Six-hour elapsed execution:** original PID **64355** completed without restart,
+  from `2026-12-22T21:38:33.448Z` (**03:08:33 IST**) to
+  `2026-12-23T03:39:33.496Z` (**09:09:33 IST**): **21,660,048 ms** elapsed.
+- [x] Reviewed both morning reports, final shift state and **all 361 records** in
+  `checks.jsonl`: 361 passing actual Node regression checks, zero failures, zero
+  skipped slots and zero incidents. Protected regression-test hash remains unchanged.
+- [x] Final evidence was secret-scanned and packaged separately as
+  `artifacts/qualification/six-hour-evidence.tar.gz`, with a checksum file and
+  independent `six-hour-review.json`. Original timestamps and records are unaltered.
+  The six-hour window is real monitoring of the already repaired sample; live model
+  repair was demonstrated separately before it. Organizer acceptance is not inferred.
 - [ ] **SonarQube quality gate on final main revision:** UNVERIFIED. Project key
   `sharad-aghara-NightOps`. No SonarQube MCP tools are connected; add SonarQube under
   `/config mcp-servers`, then inspect the actual main-branch gate and record revision,
@@ -68,7 +67,9 @@ cat artifacts/qualification/review/live-preflight/crash-resume-fixed/qualificati
 cat artifacts/qualification/review/live-preflight/crash-resume-fixed/incident/candidate.diff
 ```
 
-The immutable six-hour startup record is included, but not its unfinished report.
+The completed six-hour reports and all check records are in the separate
+`six-hour-evidence.tar.gz`; extract it with the same command pattern to inspect
+the `six-hour/` directory. The archive contains the original startup record as well.
 The publication commit and push outcome are given in the execution handover response;
 a pending commit or successful remote read must never be described as a successful push.
 
