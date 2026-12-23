@@ -55,7 +55,10 @@ describe('OFFLINE load generator: real loopback HTTP accounting', () => {
   it('bounds the whole run even if requests never answer', async () => {
     const url = await serve(() => {});
     const result = await runLoadGenerator({ url, durationMs: 40, concurrency: 2, requestTimeoutMs: 5000 });
-    expect(result).toMatchObject({ requestCount: 2, errorCount: 2, errorRate: 1 });
+    // Node may fire the deadline timer just before the fractional deadline,
+    // allowing a worker one final attempt. Check accounting, not timer rounding.
+    expect(result.requestCount).toBeGreaterThanOrEqual(2);
+    expect(result).toMatchObject({ errorCount: result.requestCount, errorRate: 1, successCount: 0, sampleCount: 0 });
     expect(result.durationMs).toBeLessThan(600);
   });
 
