@@ -7,3 +7,9 @@ dist
 *.log
 !artifacts/nops006a/**/*.log
 .nightops-runs/
+# Raw qualification snapshots are preserved in reviewed evidence archives.
+artifacts/qualification/preflight/
+artifacts/qualification/live-preflight/
+# Keep the immutable launch record; archive the full shift only after completion.
+artifacts/qualification/six-hour/*
+!artifacts/qualification/six-hour/launch.json

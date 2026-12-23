@@ -1,5 +1,13 @@
 # NightOps
 
+> **Latest execution status:** a genuine live cart repair and SIGKILL/resume
+> qualification passed. The six-hour-one-minute regression-monitor shift started
+> December 23 at 03:08:33 IST and is expected to finish at 09:09:33 IST.
+> It is **in progress, not yet qualified**. See
+> [the execution handover](docs/unattended-qualification.md) for PID, monitoring,
+> actual evidence boundaries and separate recording commands. Earlier unverified
+> labels below describe the recovery checkpoint, not this newer live result.
+
 **An autonomous repository regression monitor with evidence-backed repair.**
 NightOps' hackathon scope is to monitor a repository's regression checks, investigate
 failures, and repair only authorized source in a disposable Git worktree. The runtime

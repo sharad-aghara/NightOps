@@ -1,5 +1,10 @@
 # Final MVP recovery qualification
 
+> This report records the earlier recovery checkpoint. A subsequent genuine live
+> repair/crash-resume qualification passed and a six-hour shift was launched;
+> see [the current execution handover](unattended-qualification.md). The six-hour
+> run must finish and its actual logs be reviewed before claiming duration qualification.
+
 ## Result
 
 The repository MVP compiles and its offline suite passes: **179 tests in 24 files**.

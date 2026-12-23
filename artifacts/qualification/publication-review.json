@@ -1,0 +1,287 @@
+{
+  "liveEvidenceVerified": true,
+  "qualified": true,
+  "beforeExit": 1,
+  "afterExit": 0,
+  "protectedTestsUnchanged": {
+    "src/repository-sample/cart.test.cjs": true
+  },
+  "unauthorizedChanges": [],
+  "actualDiffMatchesRecorded": true,
+  "repairSession": "sess_ed62cc0cea38b534",
+  "filesScanned": 54,
+  "credentialFindings": [],
+  "scope": "Completed live-preflight evidence and intended pending source/docs/startup record; excludes mutable six-hour logs and runtime SQLite locks",
+  "files": [
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/after-resume.stderr.log",
+      "bytes": 169,
+      "sha256": "ee85311dc2cc62fe4d68aa73fe515634ca510c7c60062fbd746c014e17bacc40"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/after-resume.stdout.log",
+      "bytes": 32,
+      "sha256": "e562224ebd0400d01822b73f7f5e6af5874f5b4ce69a69e240a94a97d88ec663"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/before-crash.stderr.log",
+      "bytes": 169,
+      "sha256": "1378e87fd513d7a8f11d263c71b022e6d80fcf493a61bb47be3bcfd84bd289ea"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/before-crash.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/checkpoint-before-kill.json",
+      "bytes": 7890,
+      "sha256": "e719ac433810d82d9c04e007418566943759ef63ab6c3857f0b181d7ece18c88"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/crash-proof.json",
+      "bytes": 8418,
+      "sha256": "38b823fdbb658879e4392130aa4f0712e5ad587b79b15c31de28e6774414e1c6"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/independent-after.json",
+      "bytes": 1358,
+      "sha256": "e0b5558a699ee177de58d4ee3b82ab02c0fa4168755b09db28014201dd1e2aed"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/independent-diff.json",
+      "bytes": 205,
+      "sha256": "7baca48ac3d8e3fd6e0f63d9361f09f8c11a46f9affd4f9a8f0c612942862a2e"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/monitor-ready.json",
+      "bytes": 120,
+      "sha256": "4446af670dc4c65ed28b0e3bf72d5423f4d1e2f6e250ad80736eefb22aa27261"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/qualification.json",
+      "bytes": 772,
+      "sha256": "b5896c6117e0ca65dd2151355b6f9761cdf9e00a25d4e205f9c943e43af20f12"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/resume-exit.json",
+      "bytes": 34,
+      "sha256": "4f28ce20fdc0de466d37924709e00a12b257475dd0f3c52b34da60ddafc9d814"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/resumed-child-result.json",
+      "bytes": 21346,
+      "sha256": "55da41127fbe74ef5f191740715d0262b16482310ddd18512e80bdb84d1275c4"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/after-resume.stderr.log",
+      "bytes": 169,
+      "sha256": "6417c1ce7523f8745a430fdf71e335dc59af242e302afd62b057700259a6118e"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/after-resume.stdout.log",
+      "bytes": 35,
+      "sha256": "262ec3fb7ba17bae290d6001e922c441e426a601d1988548080471e278489174"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/before-crash.stderr.log",
+      "bytes": 169,
+      "sha256": "df859f8c3d4f8cae36a775c4871d2bbaa1135b44ffbe5772539601663a62bcb9"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/before-crash.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/checkpoint-before-kill.json",
+      "bytes": 7890,
+      "sha256": "925b7eed09725d2c60ffd46962465b6372bf13c33beb740381c7f4f8fb477003"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/crash-proof.json",
+      "bytes": 8418,
+      "sha256": "b6bfa76627198ef558af8e6b5e1ffe49f03014918aa44505881ae5d15f1e8f58"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/independent-after.json",
+      "bytes": 563,
+      "sha256": "51d7e4eba1a001bd9765a1bf1006efa61d0b3f4ef1ac1bae2732745681b8caa0"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/independent-diff.json",
+      "bytes": 582,
+      "sha256": "c72343911b01f7407c9e33ed93fd06eea77feb65c77a21d6e6921019ed069541"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/monitor-ready.json",
+      "bytes": 120,
+      "sha256": "6451d5084d1326e68b236621d6174834a24639bd322dfa72b41dac6972f4b64e"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/qualification.json",
+      "bytes": 857,
+      "sha256": "06d7f3d6a0873ead40ddb6a6470fe7f0a61004e29d1df691a26c095e02b3eb50"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/resume-exit.json",
+      "bytes": 34,
+      "sha256": "6380f7ebf1263a94abaaef4f5a1323cf0f4fbc88e37d8f1792ae68f163e18807"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/resumed-child-result.json",
+      "bytes": 64832968,
+      "sha256": "e8696235fe6b879219a7e24ff70e962b586c1993a33a1a72ae6ee531857bf727"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/preparation/before.json",
+      "bytes": 1357,
+      "sha256": "9949fbd17c44a3f15c98da2df5e48b864b1e3be30607704b9d50a6ed0a2088d8"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/preparation/plan.json",
+      "bytes": 550,
+      "sha256": "ed01a1c28d39ae608f2398cb03d4890032fb5800183f40097a5f412fa58e446c"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/activity.jsonl",
+      "bytes": 35087982,
+      "sha256": "7b3f41c7580324c4f37deb38766d9021afc820431c032b1c54504b6703e5bcfd"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/candidate.diff",
+      "bytes": 370,
+      "sha256": "1672215719036d1212c1ff68849dd0449ad7bed2317db23689a715dd502cfb4c"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/checkpoint.json",
+      "bytes": 11599365,
+      "sha256": "aa4e42a0da70c7449cf8171ad5d29e9724f3f4ee22ae509e71153c316918449d"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/detective-evidence.json",
+      "bytes": 6819,
+      "sha256": "57818771a50817fc71bc74da405b9abe9ab7149b3cf903d279d1f40a48810738"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/detective-execution.json",
+      "bytes": 205024,
+      "sha256": "13ca23234e77d995f23088e25d14f1caea2019c2079be024196b3ccf5cd70eaf"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/detective.json",
+      "bytes": 648,
+      "sha256": "e272288e2b4bf2ea6866379a44fbdb2b0e27c454a2c8c7f6803c6f2f2cd86d1c"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/mechanic-started.json",
+      "bytes": 62,
+      "sha256": "286cd4e93f013891332dee1f1b294df2a693d3d6b7212679cb861805ac90df4d"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/mechanic.json",
+      "bytes": 2458700,
+      "sha256": "3b9fa074353e0b232deb04cfec83c91c82a57554cc20bfa611dd5eabc929e781"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/monitor.json",
+      "bytes": 1358,
+      "sha256": "e85f309d77059bd4bdc9e4c76629f9a4902cfe02f459e5656dfc924c4da664c1"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/repair-execution.json",
+      "bytes": 2458700,
+      "sha256": "3b9fa074353e0b232deb04cfec83c91c82a57554cc20bfa611dd5eabc929e781"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/repair-policy.json",
+      "bytes": 911,
+      "sha256": "23e178a6c567baf236d5744a5d54bf6e8f6dc071af3647cef65b0f4e8ed86d04"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/result.json",
+      "bytes": 64832968,
+      "sha256": "e8696235fe6b879219a7e24ff70e962b586c1993a33a1a72ae6ee531857bf727"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/verification.json",
+      "bytes": 563,
+      "sha256": "d77b0b9471bc00f7c04a4d866d34b70ac636026fca36c85b45bab231eab24828"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume-fixed/incident/workspace-before.json",
+      "bytes": 16774,
+      "sha256": "8bf9cd099c6b95380b50c78625733ea8d56f7801dbbe5fa6bc57bc1cf5519222"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/incident/activity.jsonl",
+      "bytes": 27099,
+      "sha256": "ec567dab76ac9fa4f0fcb87bcd335a60f6549a4cdfafe040e2e16c3809b2e4aa"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/incident/checkpoint.json",
+      "bytes": 8170,
+      "sha256": "3cb5e5a9eeb3e7c0257afba455fc85cf5d8a2574a5af4de74409c6640e4fda05"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/incident/detective-evidence.json",
+      "bytes": 6819,
+      "sha256": "1e7a0667002ffd624c233be08cc654f2f49b5cb9c9c502756a1432ef12a974ab"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/incident/detective-execution.json",
+      "bytes": 209647,
+      "sha256": "39b578e2a21a40fef47ea61b425ff4d4cb5c40b0312354cba2ad6f4d50560cb5"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/incident/detective-failure.json",
+      "bytes": 65,
+      "sha256": "9445beacb2e9e5b8eb7489c2b6deaa4dfe1a9f4ef51edafbb41d39b0262efc21"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/incident/monitor.json",
+      "bytes": 1358,
+      "sha256": "c61c64da9e2a05acbadafbd674b8d420d1a000a329118fae3139e4a03ca5c272"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/incident/result.json",
+      "bytes": 21346,
+      "sha256": "55da41127fbe74ef5f191740715d0262b16482310ddd18512e80bdb84d1275c4"
+    },
+    {
+      "path": "artifacts/qualification/live-preflight/crash-resume/incident/workspace-before.json",
+      "bytes": 16774,
+      "sha256": "8bf9cd099c6b95380b50c78625733ea8d56f7801dbbe5fa6bc57bc1cf5519222"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14568,
+      "sha256": "bb764220472529ec7f93e4b85072f200e9227b229659721c3bd6eacb8f6ff9a8"
+    },
+    {
+      "path": "docs/recovery-qualification.md",
+      "bytes": 6854,
+      "sha256": "b9f1b5e7f1315be0092a249a74317172b4eedf1dfa8fbad729f7b5fd3963ff54"
+    },
+    {
+      "path": "docs/unattended-qualification.md",
+      "bytes": 6618,
+      "sha256": "bdd4862b8e1b280c4cf65aa452c9b19a617beaa54ca940d581971dbafac0081e"
+    },
+    {
+      "path": "src/repository/detective.ts",
+      "bytes": 4924,
+      "sha256": "4f48d84c7068d4a5e3f6adf2b8d8f965bc52677ce95098e247be8cbe642d9ab7"
+    },
+    {
+      "path": "src/repository/detective.test.ts",
+      "bytes": 2952,
+      "sha256": "9ebb83316082c54bd8e48b73ce0e712d089c43c6b5102b3f7c6b787d00a2581c"
+    },
+    {
+      "path": "artifacts/qualification/six-hour/launch.json",
+      "bytes": 485,
+      "sha256": "5aae11eea18ee7fcf580c0e2a228800530b0dac84bd2baf48ccf52c660923428"
+    }
+  ]
+}

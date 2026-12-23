@@ -1,0 +1,14 @@
+{
+  "pid": 64355,
+  "sessionId": 64355,
+  "detachedSession": true,
+  "startedAt": "2026-12-22T21:38:33.448Z",
+  "expectedCompletion": "2026-12-23T03:39:33.448Z",
+  "durationMs": 21660000,
+  "intervalMs": 60000,
+  "status": "running",
+  "checks": 0,
+  "evidenceDirectory": "/mnt/e/Code/WeMakeDevs/NightOps/artifacts/qualification/six-hour",
+  "stdin": "DEVNULL",
+  "monitorCommand": "ps -p 64355 -o pid,ppid,sid,stat,etime,args; cat artifacts/qualification/six-hour/shift-state.json"
+}
