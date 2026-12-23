@@ -1,0 +1,55 @@
+{
+  "verified": true,
+  "reviewedAt": "2026-12-23T03:50:29.476231+00:00",
+  "startedAt": "2026-12-22T21:38:33.448Z",
+  "finishedAt": "2026-12-23T03:39:33.496Z",
+  "actualElapsedMs": 21660048,
+  "actualChecks": 361,
+  "passedChecks": 361,
+  "failedChecks": 0,
+  "skippedSlots": 0,
+  "incidents": 0,
+  "maximumCheckStartLatenessMs": 62,
+  "protectedTestsUnchanged": {
+    "src/repository-sample/cart.test.cjs": true
+  },
+  "credentialFindings": [],
+  "scope": "Real scheduled host regression checks on the already repaired sample; live Omega/Tirion repair and checkpoint-resume were verified separately before this shift. No model activity or new incident during the six-hour window is claimed.",
+  "files": [
+    {
+      "path": "checks.jsonl",
+      "bytes": 238753,
+      "sha256": "ad09fbbcc888d8eb2b0f3d3f84ae9b80cb93b608c195d6d288477d39d7704b1d"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 485,
+      "sha256": "5aae11eea18ee7fcf580c0e2a228800530b0dac84bd2baf48ccf52c660923428"
+    },
+    {
+      "path": "morning-report.json",
+      "bytes": 531,
+      "sha256": "5b6b3cb87d732eaf76b838d82292f7b8ed114781ae872d5955a75a02e05bd64b"
+    },
+    {
+      "path": "morning-report.md",
+      "bytes": 407,
+      "sha256": "940f24a182470a79383fccb9c7af31bf2287ac451ff6ed179123e36fd00b0e05"
+    },
+    {
+      "path": "shift-state.json",
+      "bytes": 459,
+      "sha256": "46458b3e0907e8ceca40b68000f3745d91520f17e6ef5afa6c3e1213458c1653"
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 169,
+      "sha256": "9a1ec8967bcb66349160bfd6e6ba952364a54736bdf53281c33babfa5d2d5a3f"
+    },
+    {
+      "path": "stdout.log",
+      "bytes": 192,
+      "sha256": "b7030f7166dc048dcf7b502963357b9ffc06ff741bf666726f1f2573721c10f6"
+    }
+  ]
+}
