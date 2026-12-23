@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "startedAt": "2026-12-22T21:38:33.448Z",
+  "deadline": "2026-12-23T03:39:33.448Z",
+  "finishedAt": "2026-12-23T03:39:33.496Z",
+  "requestedDurationMs": 21660000,
+  "actualElapsedMs": 21660048,
+  "checks": 361,
+  "passedChecks": 361,
+  "failedChecks": 0,
+  "skippedSlots": 0,
+  "incidents": 0,
+  "succeededIncidents": 0,
+  "failedIncidents": 0,
+  "unresolvedEpisodeId": null,
+  "episodes": [],
+  "evidence": "checks.jsonl contains actual subprocess output; missed intervals are not counted as checks"
+}

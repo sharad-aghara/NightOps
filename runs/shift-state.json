@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "planDigest": "0caa2e69ebd3ef69bc05785dae38418c7ce0ac352a07b5149047cd13e0a6ac2b",
+  "startedAt": "2026-12-22T21:38:33.448Z",
+  "deadline": "2026-12-23T03:39:33.448Z",
+  "intervalMs": 60000,
+  "verificationTimeoutMs": 90000,
+  "nextCheckAt": "2026-12-23T03:39:33.448Z",
+  "status": "completed",
+  "checks": 361,
+  "passedChecks": 361,
+  "failedChecks": 0,
+  "skippedSlots": 0,
+  "episodes": [],
+  "finishedAt": "2026-12-23T03:39:33.496Z"
+}
